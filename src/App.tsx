@@ -1,139 +1,108 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Header } from './components/Header.tsx';
 import { Hero } from './components/Hero.tsx';
-import { ServicesSection } from './components/ServicesSection.tsx';
 import { AppShowcase } from './components/AppShowcase.tsx';
-import { TechStackSection } from './components/TechStackSection.tsx';
-import { AppProcessSection } from './components/AppProcessSection.tsx';
-import { CaseStudiesSection } from './components/CaseStudiesSection.tsx';
-import { ProjectCalculator } from './components/ProjectCalculator.tsx';
 import { AboutCompany } from './components/AboutCompany.tsx';
+import { PrivacyPolicySection } from './components/PrivacyPolicySection.tsx';
 import { FAQSection } from './components/FAQSection.tsx';
 import { ContactSection } from './components/ContactSection.tsx';
 import { Footer } from './components/Footer.tsx';
-import { ConsultationModal } from './components/ConsultationModal.tsx';
+import { AppDetailModal } from './components/AppDetailModal.tsx';
+import { IOS_APPS, IosAppItem } from './data/iosAppsData.ts';
 
 export function App() {
   const [lang, setLang] = useState<'en' | 'vi'>('en');
-  const [consultModalOpen, setConsultModalOpen] = useState(false);
-  const [preFillContactNote, setPreFillContactNote] = useState<string>('');
+  const [selectedModalApp, setSelectedModalApp] = useState<IosAppItem | null>(null);
+  const [selectedPrivacyAppId, setSelectedPrivacyAppId] = useState<string>('studio');
+  const [supportPreFillApp, setSupportPreFillApp] = useState<string | undefined>(undefined);
+  const [supportPreFillTopic, setSupportPreFillTopic] = useState<
+    'support' | 'subscription' | 'privacy-deletion' | 'partnership' | undefined
+  >(undefined);
 
-  const toggleLanguage = () => {
-    setLang(prev => (prev === 'en' ? 'vi' : 'en'));
-  };
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash.startsWith('#privacy?app=')) {
+      const appParam = hash.replace('#privacy?app=', '').trim();
+      if (appParam === 'studio' || IOS_APPS.some((a) => a.id === appParam)) {
+        setSelectedPrivacyAppId(appParam);
+        setTimeout(() => {
+          document.getElementById('privacy')?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    }
+  }, []);
 
-  const scrollToCalculator = () => {
-    const el = document.getElementById('calculator');
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const handleSelectServiceForInquiry = (serviceName: string) => {
-    setPreFillContactNote(lang === 'vi' ? `Quan tâm dịch vụ làm App: ${serviceName}` : `Inquiring for mobile service: ${serviceName}`);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleOpenPrivacyForApp = (appId: string) => {
+    setSelectedPrivacyAppId(appId);
+    scrollToSection('privacy');
   };
 
-  const handleConsultSimilarProject = (projectTitle: string) => {
-    setPreFillContactNote(lang === 'vi' ? `Quan tâm dự án App tương tự: ${projectTitle}` : `Interested in similar app case study: ${projectTitle}`);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleConsultAppType = (appType: string) => {
-    setPreFillContactNote(lang === 'vi' ? `Yêu cầu báo giá mô hình: ${appType}` : `Requesting quote for: ${appType}`);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handlePreFillFromCalculator = (summary: string) => {
-    setPreFillContactNote(summary);
-    const contactEl = document.getElementById('contact');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
+  const handleRequestSupport = (
+    appName: string,
+    topic: 'support' | 'subscription' | 'privacy-deletion' | 'partnership' = 'support'
+  ) => {
+    setSupportPreFillApp(appName);
+    setSupportPreFillTopic(topic);
+    scrollToSection('contact');
   };
 
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-100 selection:bg-sky-500/30 selection:text-white">
-      {/* 3-Zone Header */}
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <Header
         lang={lang}
-        onToggleLang={toggleLanguage}
-        onOpenConsultModal={() => setConsultModalOpen(true)}
+        onExploreApps={() => scrollToSection('apps')}
       />
 
-      {/* Main Content Flow */}
       <main>
-        {/* Hero Section */}
         <Hero
           lang={lang}
-          onOpenConsultModal={() => setConsultModalOpen(true)}
-          onScrollToCalculator={scrollToCalculator}
+          onChangeLang={setLang}
+          onExploreApps={() => scrollToSection('apps')}
         />
 
-        {/* Core Mobile Capabilities / Services (Bento Grid) */}
-        <ServicesSection
+        <AppShowcase
           lang={lang}
-          onSelectServiceForInquiry={handleSelectServiceForInquiry}
+          onSelectAppDetails={(app) => setSelectedModalApp(app)}
+          onViewAppPrivacy={handleOpenPrivacyForApp}
         />
 
-        {/* Interactive App Archetypes Showcase with Real UI Previews */}
-        <div id="showcase">
-          <AppShowcase
-            lang={lang}
-            onConsultAppType={handleConsultAppType}
-          />
-        </div>
-
-        {/* Selected Mobile Tech Stack Toolchains */}
-        <TechStackSection lang={lang} />
-
-        {/* 6-Step App Development Process */}
-        <div id="process">
-          <AppProcessSection lang={lang} />
-        </div>
-
-        {/* Quantified Mobile Case Studies & Proof */}
-        <CaseStudiesSection
-          lang={lang}
-          onConsultSimilarProject={handleConsultSimilarProject}
-        />
-
-        {/* Interactive Scope & Timeline Estimator */}
-        <ProjectCalculator
-          lang={lang}
-          onPreFillContact={handlePreFillFromCalculator}
-        />
-
-        {/* Company Profile, Principles & Compliance */}
         <AboutCompany lang={lang} />
 
-        {/* FAQ Section */}
+        <PrivacyPolicySection
+          lang={lang}
+          selectedAppId={selectedPrivacyAppId}
+          onSelectAppId={setSelectedPrivacyAppId}
+          onRequestDataDeletion={(appName) => handleRequestSupport(appName, 'privacy-deletion')}
+        />
+
         <FAQSection lang={lang} />
 
-        {/* Interactive Contact & Lead Capture */}
         <ContactSection
           lang={lang}
-          preFillNote={preFillContactNote}
+          preSelectedApp={supportPreFillApp}
+          preSelectedTopic={supportPreFillTopic}
         />
       </main>
 
-      {/* Quiet Footer */}
-      <Footer lang={lang} />
-
-      {/* Consultation Booking Modal */}
-      <ConsultationModal
-        isOpen={consultModalOpen}
-        onClose={() => setConsultModalOpen(false)}
+      <Footer
         lang={lang}
+        onChangeLang={setLang}
+        onSelectPrivacyApp={handleOpenPrivacyForApp}
+      />
+
+      <AppDetailModal
+        app={selectedModalApp}
+        lang={lang}
+        onClose={() => setSelectedModalApp(null)}
+        onViewPrivacy={handleOpenPrivacyForApp}
+        onRequestSupport={(appName) => handleRequestSupport(appName, 'support')}
       />
     </div>
   );

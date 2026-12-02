@@ -1,74 +1,106 @@
 import React from 'react';
+import { IOS_APPS } from '../data/iosAppsData.ts';
 
 interface FooterProps {
   lang: 'vi' | 'en';
+  onChangeLang: (lang: 'vi' | 'en') => void;
+  onSelectPrivacyApp: (appId: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ lang }) => {
+export const Footer: React.FC<FooterProps> = ({
+  lang,
+  onChangeLang,
+  onSelectPrivacyApp,
+}) => {
   return (
-    <footer className="bg-neutral-950 border-t border-neutral-900 py-16 text-neutral-400 text-xs">
+    <footer className="bg-slate-50 py-14 text-slate-600 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-neutral-900">
-          
-          {/* Brand & Summary */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="text-base font-bold text-white tracking-tight flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-sm bg-sky-500 inline-block"></span>
-              <span>Prime Faithful Limited</span>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-200">
+          {/* Brand */}
+          <div className="md:col-span-5 space-y-3">
+            <div className="font-display text-base font-bold text-slate-900 tracking-tight">
+              Prime Faithful Limited
             </div>
-            <p className="text-neutral-400 text-xs leading-relaxed max-w-sm">
+            <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
               {lang === 'vi'
-                ? 'Công ty công nghệ chuyên thiết kế UI/UX và lập trình ứng dụng di động iOS, Android, Flutter, React Native và Super App chuyên nghiệp, cam kết duyệt App Store 100%.'
-                : 'Mobile engineering studio crafting fluid iOS, Android, Flutter, React Native, and Super App applications with 100% guaranteed App Store approval.'}
+                ? 'Studio phát triển và phát hành ứng dụng iOS trên Apple App Store. Cam kết mang lại trải nghiệm thông minh trên thiết bị cùng sự minh bạch tuyệt đối về quyền riêng tư.'
+                : 'Independent iOS application publisher on the Apple App Store. Committed to intelligent on-device experiences and transparent user privacy.'}
             </p>
-            <div className="text-[11px] font-mono text-neutral-500">
-              {lang === 'vi' ? 'Mã số doanh nghiệp: 0317892182 · Cấp tại TP.HCM' : 'Business Registration: 0317892182'}
+            <div className="text-xs text-slate-500 font-mono">
+              Innovating The Future on iOS
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Our iOS Apps */}
           <div className="md:col-span-3 space-y-3">
-            <div className="font-semibold text-white uppercase text-[11px] tracking-wider font-mono">
-              {lang === 'vi' ? 'Dịch Vụ Làm App' : 'Mobile Engineering'}
+            <div className="font-semibold text-slate-900 text-xs">
+              {lang === 'vi' ? 'Ứng dụng iOS' : 'iOS Applications'}
             </div>
             <ul className="space-y-2">
-              <li><a href="#services" className="hover:text-white transition-colors">{lang === 'vi' ? 'Lập trình Flutter & React Native' : 'Flutter & React Native Apps'}</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">{lang === 'vi' ? 'Lập trình iOS (Swift) & Android' : 'Native iOS & Android Apps'}</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">{lang === 'vi' ? 'Thiết kế Mobile UI/UX (Figma)' : 'Mobile UI/UX Product Design'}</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">{lang === 'vi' ? 'Đưa App lên App Store & Google Play' : 'App Store & Google Play Launch'}</a></li>
+              {IOS_APPS.map((app) => (
+                <li key={app.id}>
+                  <a href="#apps" className="hover:text-blue-700 transition-colors">
+                    {app.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Company & Legal */}
+          {/* Privacy Policies */}
           <div className="md:col-span-4 space-y-3">
-            <div className="font-semibold text-white uppercase text-[11px] tracking-wider font-mono">
-              {lang === 'vi' ? 'Doanh Nghiệp & Pháp Lý' : 'Corporate & Legal'}
+            <div className="font-semibold text-slate-900 text-xs">
+              {lang === 'vi' ? 'Chính sách bảo mật theo App' : 'App Privacy Policies'}
             </div>
             <ul className="space-y-2">
-              <li><a href="#about" className="hover:text-white transition-colors">{lang === 'vi' ? 'Hồ sơ năng lực công ty' : 'About Prime Faithful'}</a></li>
-              <li><a href="#case-studies" className="hover:text-white transition-colors">{lang === 'vi' ? 'Dự án tiêu biểu & Khách hàng' : 'Case Studies & Clients'}</a></li>
-              <li><a href="#calculator" className="hover:text-white transition-colors">{lang === 'vi' ? 'Dự toán chi phí & thời gian' : 'Scope & Timeline Calculator'}</a></li>
-              <li><a href="#contact" className="hover:text-white transition-colors">{lang === 'vi' ? 'Liên hệ & Đặt lịch tư vấn' : 'Contact & Schedule Meeting'}</a></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onSelectPrivacyApp('studio')}
+                  className="hover:text-blue-700 transition-colors text-left"
+                >
+                  {lang === 'vi' ? 'Chính sách bảo mật chung (Studio)' : 'Master Studio Privacy Policy'}
+                </button>
+              </li>
+              {IOS_APPS.map((app) => (
+                <li key={app.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelectPrivacyApp(app.id)}
+                    className="hover:text-blue-700 transition-colors text-left"
+                  >
+                    {app.name} — Privacy Policy
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
-
         </div>
 
-        {/* Bottom copyright line */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-neutral-400">
-          <div>
-            &copy; {new Date().getFullYear()} Prime Faithful Limited. {lang === 'vi' ? 'Bảo lưu mọi quyền.' : 'All rights reserved.'}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-slate-500">
+            &copy; {new Date().getFullYear()} Prime Faithful Limited.{' '}
+            {lang === 'vi' ? 'Bảo lưu mọi quyền.' : 'All rights reserved.'}
           </div>
+
           <div className="flex items-center gap-4">
-            <span className="hover:text-neutral-400">{lang === 'vi' ? 'Chính sách bảo mật' : 'Privacy Policy'}</span>
+            <button
+              type="button"
+              onClick={() => onChangeLang(lang === 'vi' ? 'en' : 'vi')}
+              className="text-slate-700 hover:text-blue-700 font-semibold transition-colors"
+            >
+              {lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+            </button>
             <span aria-hidden="true">·</span>
-            <span className="hover:text-neutral-400">{lang === 'vi' ? 'Điều khoản dịch vụ' : 'Terms of Service'}</span>
+            <a href="#privacy" className="hover:text-slate-900 transition-colors">
+              Privacy Policy
+            </a>
             <span aria-hidden="true">·</span>
-            <span className="hover:text-neutral-400">{lang === 'vi' ? 'Cam kết NDA' : 'Mutual NDA'}</span>
+            <a href="#contact" className="hover:text-slate-900 transition-colors">
+              {lang === 'vi' ? 'Hỗ trợ' : 'Support'}
+            </a>
           </div>
         </div>
-
       </div>
     </footer>
   );

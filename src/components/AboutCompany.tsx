@@ -1,5 +1,6 @@
-import { ShieldCheck, Award, Lock, FileCode } from 'lucide-react';
-import { CORE_VALUES } from '../data/companyData.ts';
+import React from 'react';
+import { Cpu, Layers, ShieldCheck } from 'lucide-react';
+import { STUDIO_PRINCIPLES } from '../data/iosAppsData.ts';
 
 interface AboutCompanyProps {
   lang: 'vi' | 'en';
@@ -7,104 +8,75 @@ interface AboutCompanyProps {
 
 export const AboutCompany: React.FC<AboutCompanyProps> = ({ lang }) => {
   return (
-    <section id="about" className="py-20 lg:py-28 border-b border-neutral-800/80 bg-neutral-950">
+    <section id="about" className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mb-16 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-400">
-            <span>{lang === 'vi' ? 'Hồ Sơ Năng Lực' : 'Corporate Profile'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-neutral-400">{lang === 'vi' ? 'Về Prime Faithful Limited' : 'About Prime Faithful Limited'}</span>
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Intro */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="text-xs font-semibold text-blue-700 tracking-wide">
+              {lang === 'vi' ? '02. Tầm nhìn & Công nghệ Studio' : '02. Studio Vision & Engineering'}
+            </div>
 
-          <h2 
-            style={{ textWrap: 'balance' }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white"
-          >
-            {lang === 'vi'
-              ? 'Xây dựng dựa trên nền tảng kỹ thuật chính trực và cam kết chất lượng'
-              : 'Built on rigorous engineering integrity and unwavering commitment'}
-          </h2>
-
-          <p className="text-base text-neutral-300 leading-relaxed">
-            {lang === 'vi'
-              ? 'Đúng như tên gọi "Faithful", chúng tôi coi sự tin cậy kỹ thuật và tính minh bạch là tài sản quý giá nhất. Prime Faithful Limited được thành lập bởi nhóm các kỹ sư phần mềm và kiến trúc sư hệ thống giàu kinh nghiệm, đặt mục tiêu trở thành đối tác công nghệ chiến lược tin cậy cho các doanh nghiệp trong nước và quốc tế.'
-              : 'True to our name "Faithful", technical integrity and total transparency are our foundational values. Founded by senior software architects, Prime Faithful Limited is dedicated to serving as the dependable engineering partner for forward-thinking enterprises.'}
-          </p>
-        </div>
-
-        {/* 3 Core Principles */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {CORE_VALUES.map((val) => (
-            <div 
-              key={val.number}
-              className="bg-neutral-900/50 border border-neutral-800 rounded-xl p-7 space-y-4"
+            <h2
+              style={{ textWrap: 'balance' }}
+              className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900"
             >
-              <div className="text-xs font-mono text-sky-400">
-                {lang === 'vi' ? `NGUYÊN TẮC ${val.number}` : `PRINCIPLE ${val.number}`}
-              </div>
+              {lang === 'vi'
+                ? 'Innovating The Future — Từ phòng lab đến hàng triệu thiết bị Apple'
+                : 'Innovating The Future — From focused R&D to millions of Apple devices'}
+            </h2>
 
-              <h3 className="text-lg font-bold text-white">
-                {lang === 'vi' ? val.titleVi : val.titleEn}
-              </h3>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {lang === 'vi'
+                ? 'Prime Faithful Limited hoạt động theo mô hình nhà phát hành sản phẩm ứng dụng di động độc lập. Chúng tôi không nhận gia công phần mềm cho bên thứ ba mà dồn toàn bộ năng lực thiết kế, AI và kỹ thuật iOS vào việc xây dựng các công cụ tiện ích chất lượng cao, dễ dùng và tôn trọng quyền riêng tư của người dùng.'
+                : 'Prime Faithful Limited operates exclusively as an independent mobile product studio. Rather than taking client outsourcing contracts, we invest all design, AI, and native iOS engineering capacity into building our own portfolio of reliable, privacy-respecting consumer apps.'}
+            </p>
 
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                {lang === 'vi' ? val.descVi : val.descEn}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Trust Badges & Compliance Strip */}
-        <div className="p-8 rounded-xl bg-neutral-900/60 border border-neutral-800">
-          <div className="text-xs font-mono uppercase text-sky-400 mb-6 tracking-wider">
-            {lang === 'vi' ? 'Tiêu Chuẩn & Cam Kết An Toàn Doanh Nghiệp' : 'Enterprise Certifications & Governance'}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-              <div>
-                <div className="text-sm font-semibold text-white">ISO/IEC 27001</div>
-                <div className="text-xs text-neutral-400 mt-0.5">
-                  {lang === 'vi' ? 'Quản lý an toàn thông tin' : 'Information Security Management'}
+            {/* Clean Apple Ecosystem Stack Row */}
+            <div className="pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-700">
+              <div className="flex items-start gap-2.5">
+                <Cpu className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-slate-900">Apple Neural Engine</div>
+                  <div className="text-slate-500 mt-0.5">CoreML · VisionKit</div>
                 </div>
               </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Lock className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-              <div>
-                <div className="text-sm font-semibold text-white">SOC 2 Type II</div>
-                <div className="text-xs text-neutral-400 mt-0.5">
-                  {lang === 'vi' ? 'Kiểm soát dữ liệu & bảo mật đám mây' : 'Cloud Security & Privacy Controls'}
+              <div className="flex items-start gap-2.5">
+                <Layers className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-slate-900">Native iOS Stack</div>
+                  <div className="text-slate-500 mt-0.5">Swift 6 · SwiftUI</div>
                 </div>
               </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <FileCode className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-              <div>
-                <div className="text-sm font-semibold text-white">Full IP Transfer</div>
-                <div className="text-xs text-neutral-400 mt-0.5">
-                  {lang === 'vi' ? 'Bàn giao 100% bản quyền sở hữu' : 'Complete Source & IP Ownership'}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3">
-              <Award className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-              <div>
-                <div className="text-sm font-semibold text-white">SLA 24/7 Support</div>
-                <div className="text-xs text-neutral-400 mt-0.5">
-                  {lang === 'vi' ? 'Hỗ trợ kỹ thuật ứng cứu khẩn cấp' : 'Mission-Critical Engineering Support'}
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-slate-900">App Store Compliance</div>
+                  <div className="text-slate-500 mt-0.5">StoreKit 2 · ATT</div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
+          {/* Right 3 Numbered Editorial Principles */}
+          <div className="lg:col-span-7 divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white">
+            {STUDIO_PRINCIPLES.map((item) => (
+              <div key={item.number} className="p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:gap-6">
+                <div className="font-mono text-sm font-semibold text-blue-700 shrink-0 tabular-nums">
+                  {item.number}.
+                </div>
+                <div className="space-y-2">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900">
+                    {lang === 'vi' ? item.titleVi : item.titleEn}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {lang === 'vi' ? item.descVi : item.descEn}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

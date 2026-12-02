@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
-import { FAQS } from '../data/companyData.ts';
+import { ChevronDown } from 'lucide-react';
+import { APP_FAQS } from '../data/iosAppsData.ts';
 
 interface FAQSectionProps {
   lang: 'vi' | 'en';
@@ -14,51 +14,43 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ lang }) => {
   };
 
   return (
-    <section className="py-20 lg:py-24 border-b border-neutral-800/80 bg-neutral-950">
+    <section className="py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-          <div className="flex items-center justify-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-400">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>{lang === 'vi' ? 'Hỏi Đáp Thường Gặp' : 'Frequently Asked Questions'}</span>
+        <div className="max-w-2xl mb-10 space-y-2">
+          <div className="text-xs font-semibold text-blue-700 tracking-wide">
+            {lang === 'vi' ? '04. Giải đáp cho người dùng iOS' : '04. iOS User Questions'}
           </div>
-
-          <h2 
+          <h2
             style={{ textWrap: 'balance' }}
-            className="text-2xl sm:text-3xl font-bold tracking-tight text-white"
+            className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
           >
             {lang === 'vi'
-              ? 'Giải đáp thắc mắc về hợp tác kỹ thuật và bàn giao'
-              : 'Clear answers on engineering collaboration and delivery'}
+              ? 'Câu hỏi thường gặp về ứng dụng & quyền riêng tư'
+              : 'Frequently asked questions on our iOS apps & privacy'}
           </h2>
         </div>
 
-        {/* Accordion list */}
-        <div className="space-y-3">
-          {FAQS.map((faq, idx) => {
+        <div className="divide-y divide-slate-200 border border-slate-200 rounded-2xl bg-white overflow-hidden">
+          {APP_FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div
-                key={idx}
-                className="rounded-xl border border-neutral-800 bg-neutral-900/50 overflow-hidden transition-colors"
-              >
+              <div key={idx}>
                 <button
                   onClick={() => toggle(idx)}
                   type="button"
-                  className="w-full flex items-center justify-between p-5 text-left text-sm sm:text-base font-semibold text-white hover:text-sky-400 transition-colors"
                   aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left text-sm sm:text-base font-semibold text-slate-900 hover:text-blue-700 transition-colors"
                 >
                   <span>{lang === 'vi' ? faq.questionVi : faq.questionEn}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-neutral-400 shrink-0 ml-4 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-sky-400' : ''
+                    className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-blue-700' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-neutral-800/60 pt-4">
+                  <div className="px-5 sm:px-6 pb-6 text-sm text-slate-600 leading-relaxed">
                     {lang === 'vi' ? faq.answerVi : faq.answerEn}
                   </div>
                 )}
@@ -66,7 +58,6 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ lang }) => {
             );
           })}
         </div>
-
       </div>
     </section>
   );

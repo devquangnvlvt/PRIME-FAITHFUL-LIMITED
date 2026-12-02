@@ -1,173 +1,210 @@
-import { useState } from 'react';
-import { Smartphone, Check, ArrowRight, Zap, Shield, Sparkles } from 'lucide-react';
-import { APP_SOLUTIONS } from '../data/companyData.ts';
+import React, { useState } from 'react';
+import { ArrowUpRight, ShieldCheck, Smartphone, Star } from 'lucide-react';
+import { AppCategory, IOS_APPS, IosAppItem } from '../data/iosAppsData.ts';
 
 interface AppShowcaseProps {
   lang: 'vi' | 'en';
-  onConsultAppType: (appType: string) => void;
+  onSelectAppDetails: (app: IosAppItem) => void;
+  onViewAppPrivacy: (appId: string) => void;
 }
 
-export const AppShowcase: React.FC<AppShowcaseProps> = ({ lang, onConsultAppType }) => {
-  const [activeTab, setActiveTab] = useState<string>('fintech');
+export const AppShowcase: React.FC<AppShowcaseProps> = ({
+  lang,
+  onSelectAppDetails,
+  onViewAppPrivacy,
+}) => {
+  const [categoryFilter, setCategoryFilter] = useState<AppCategory>('all');
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
-  const activeSolution = APP_SOLUTIONS.find(s => s.id === activeTab) || APP_SOLUTIONS[0];
+  const categories: { id: AppCategory; labelVi: string; labelEn: string }[] = [
+    { id: 'all', labelVi: 'Tất cả (5)', labelEn: 'All Apps (5)' },
+    { id: 'productivity', labelVi: 'Năng suất & AI', labelEn: 'Productivity' },
+    { id: 'utilities', labelVi: 'Tiện ích & Bảo mật', labelEn: 'Utilities' },
+    { id: 'lifestyle', labelVi: 'Sức khỏe & Âm thanh', labelEn: 'Lifestyle & Audio' },
+  ];
 
-  const getImageForSolution = (id: string) => {
-    switch (id) {
-      case 'fintech':
-        return '/images/mobile_app_fintech_ui_1791944579386.jpg';
-      case 'ecommerce':
-        return '/images/mobile_app_ecommerce_ui_1791944578991.jpg';
-      case 'booking-delivery':
-        return '/images/hero_mobile_app_showcase_1791944578126.jpg';
-      default:
-        return '/images/mobile_app_fintech_ui_1791944579386.jpg';
-    }
-  };
+  const visibleApps =
+    categoryFilter === 'all'
+      ? IOS_APPS
+      : IOS_APPS.filter((app) => app.category === categoryFilter);
 
   return (
-    <section className="py-20 lg:py-28 border-b border-neutral-800/80 bg-neutral-950">
+    <section id="apps" className="py-16 lg:py-24 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mb-14 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-400">
-            <Smartphone className="w-3.5 h-3.5" />
-            <span>{lang === 'vi' ? 'Mô Hình Ứng Dụng Chuyên Biệt' : 'Mobile Archetypes'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-neutral-400">{lang === 'vi' ? 'Thiết Kế Theo Ngành Hàng' : 'Vertical Solutions'}</span>
-          </div>
-
-          <h2 
-            style={{ textWrap: 'balance' }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white"
-          >
-            {lang === 'vi'
-              ? 'Giải pháp ứng dụng di động may đo cho từng mô hình kinh doanh'
-              : 'Bespoke mobile application suites engineered for high conversion'}
-          </h2>
-
-          <p className="text-base text-neutral-300 leading-relaxed">
-            {lang === 'vi'
-              ? 'Mỗi ngành nghề đòi hỏi trải nghiệm vuốt chạm, luồng thanh toán và kiến trúc dữ liệu riêng biệt. Khám phá các mẫu ứng dụng thực chiến do Prime Faithful phát triển.'
-              : 'Different business verticals demand distinct touch ergonomics, checkout velocity, and real-time data sync. Explore our production-proven application architectures.'}
-          </p>
-        </div>
-
-        {/* Interactive Segmented Selector Tabs */}
-        <div className="flex flex-wrap gap-2 p-1.5 bg-neutral-900 border border-neutral-800 rounded-xl max-w-2xl mb-10">
-          {APP_SOLUTIONS.map(sol => (
-            <button
-              key={sol.id}
-              onClick={() => setActiveTab(sol.id)}
-              type="button"
-              className={`flex-1 min-w-[140px] py-2.5 px-3 text-xs font-semibold rounded-lg transition-colors text-center whitespace-nowrap ${
-                activeTab === sol.id
-                  ? 'bg-sky-600 text-white shadow-sm'
-                  : 'text-neutral-400 hover:text-white'
-              }`}
+        {/* Section Header + Filter Segmented Control */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+          <div className="max-w-2xl space-y-3">
+            <div className="text-xs font-semibold text-blue-700 tracking-wide">
+              {lang === 'vi'
+                ? '01. Danh mục ứng dụng Apple App Store'
+                : '01. Apple App Store Portfolio'}
+            </div>
+            <h2
+              style={{ textWrap: 'balance' }}
+              className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900"
             >
-              {lang === 'vi' ? sol.titleVi.split('&')[0] : sol.titleEn.split('&')[0]}
-            </button>
-          ))}
-        </div>
-
-        {/* Showcase Detail Frame */}
-        <div className="bg-neutral-900/60 border border-neutral-800 rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          
-          {/* Left: Interactive Phone UI Screenshot */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[340px] rounded-3xl overflow-hidden border-2 border-neutral-700 bg-neutral-950 shadow-2xl p-2.5 group">
-              <div className="rounded-2xl overflow-hidden relative aspect-[4/5] sm:aspect-[3/4]">
-                <img
-                  src={getImageForSolution(activeSolution.id)}
-                  alt={lang === 'vi' ? activeSolution.titleVi : activeSolution.titleEn}
-                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-transparent to-transparent pointer-events-none" />
-                
-                <div className="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-neutral-950/90 backdrop-blur-md border border-neutral-800/80 text-xs">
-                  <span className="font-mono text-sky-400 font-semibold uppercase">
-                    {lang === 'vi' ? 'Live Mobile UI Preview' : 'Live Mobile UI Preview'}
-                  </span>
-                  <div className="text-white font-medium text-xs mt-0.5 truncate">
-                    {lang === 'vi' ? activeSolution.titleVi : activeSolution.titleEn}
-                  </div>
-                </div>
-              </div>
-            </div>
+              {lang === 'vi'
+                ? 'Các ứng dụng iOS do Prime Faithful phát triển và vận hành'
+                : 'Proprietary iOS applications designed, built, and published by us'}
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              {lang === 'vi'
+                ? 'Chọn từng ứng dụng để xem chi tiết tính năng trên iPhone, iPad, Apple Watch hoặc mở trực tiếp Chính sách quyền riêng tư (Privacy Policy) tương ứng.'
+                : 'Inspect capabilities, iOS system permissions, and App Store Privacy Nutrition Labels for every product in our catalog.'}
+            </p>
           </div>
 
-          {/* Right: Architectural Specifications & Features */}
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <div className="text-xs font-mono text-sky-400 uppercase tracking-wider mb-1">
-                {lang === 'vi' ? 'MÔ HÌNH THIẾT KẾ ĐỘC QUYỀN' : 'TAILORED ARCHITECTURE'}
-              </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-white">
-                {lang === 'vi' ? activeSolution.titleVi : activeSolution.titleEn}
-              </h3>
-              <p className="text-sm text-neutral-300 leading-relaxed mt-2">
-                {lang === 'vi' ? activeSolution.descVi : activeSolution.descEn}
-              </p>
-            </div>
-
-            {/* Core Feature Checklist */}
-            <div className="space-y-3">
-              <h4 className="text-xs font-mono uppercase text-neutral-400 tracking-wider">
-                {lang === 'vi' ? 'Module Tính Năng Trọng Tâm:' : 'Core Built-In Modules:'}
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {(lang === 'vi' ? activeSolution.featuresVi : activeSolution.featuresEn).map((feat, i) => (
-                  <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-neutral-200">
-                    <Check className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Architecture Highlights */}
-            <div className="p-4 rounded-xl bg-neutral-950 border border-neutral-800 grid grid-cols-3 gap-3 text-center">
-              <div>
-                <div className="text-xs font-mono text-neutral-400 mb-0.5">Performance</div>
-                <div className="text-sm font-bold text-white flex items-center justify-center gap-1">
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
-                  <span>120 FPS</span>
-                </div>
-              </div>
-              <div className="border-x border-neutral-800">
-                <div className="text-xs font-mono text-neutral-400 mb-0.5">Security</div>
-                <div className="text-sm font-bold text-white flex items-center justify-center gap-1">
-                  <Shield className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Biometric</span>
-                </div>
-              </div>
-              <div>
-                <div className="text-xs font-mono text-neutral-400 mb-0.5">App Store</div>
-                <div className="text-sm font-bold text-white flex items-center justify-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                  <span>100% Pass</span>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA to consult on this app */}
-            <div className="pt-2">
+          {/* Interactive Category Filter Control */}
+          <div
+            role="tablist"
+            aria-label={lang === 'vi' ? 'Lọc theo danh mục ứng dụng' : 'Filter apps by category'}
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start lg:self-auto"
+          >
+            {categories.map((cat) => (
               <button
-                onClick={() => onConsultAppType(lang === 'vi' ? activeSolution.titleVi : activeSolution.titleEn)}
+                key={cat.id}
+                role="tab"
+                aria-selected={categoryFilter === cat.id}
+                onClick={() => setCategoryFilter(cat.id)}
                 type="button"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-sky-600 hover:bg-sky-500 active:bg-sky-700 text-xs sm:text-sm font-semibold text-white transition-colors shadow-md"
+                className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  categoryFilter === cat.id
+                    ? 'bg-white text-slate-900 shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
               >
-                <span>{lang === 'vi' ? `Tư vấn làm ứng dụng ${activeSolution.titleVi}` : `Inquire for ${activeSolution.titleEn}`}</span>
-                <ArrowRight className="w-4 h-4" />
+                {lang === 'vi' ? cat.labelVi : cat.labelEn}
               </button>
-            </div>
+            ))}
           </div>
-
         </div>
 
+        {/* Apps Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {visibleApps.map((app, index) => {
+            const isFeaturedWide = categoryFilter === 'all' && index === 0;
+            return (
+              <article
+                key={app.id}
+                className={`group flex flex-col justify-between bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden transition-colors hover:border-slate-300 ${
+                  isFeaturedWide ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div>
+                  {/* 4:3 Product Photo or Graceful Fallback */}
+                  <div
+                    className={`relative overflow-hidden bg-slate-100 border-b border-slate-200 ${
+                      isFeaturedWide ? 'aspect-[16/9] sm:aspect-[2/1]' : 'aspect-[4/3]'
+                    }`}
+                  >
+                    {!failedImages[app.id] ? (
+                      <img
+                        src={app.image}
+                        alt={`${app.name} — ${lang === 'vi' ? app.taglineVi : app.taglineEn}`}
+                        onError={() =>
+                          setFailedImages((prev) => ({ ...prev, [app.id]: true }))
+                        }
+                        referrerPolicy="no-referrer"
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-slate-100 to-blue-50 flex flex-col items-center justify-center p-6 text-center">
+                        <Smartphone className="w-10 h-10 text-blue-700 mb-2" />
+                        <div className="font-display font-bold text-slate-900">{app.name}</div>
+                        <div className="text-xs text-slate-600 font-mono mt-1">{app.bundleId}</div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="p-6 space-y-4">
+                    {/* Unboxed Metadata Line (Zero-Pill Discipline) */}
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <span className="font-semibold text-blue-700">
+                        {lang === 'vi' ? app.categoryLabelVi : app.categoryLabelEn}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono">{app.minIos}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono tabular-nums">{app.version}</span>
+                    </div>
+
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
+                          {app.name}
+                        </h3>
+                        <p className="text-sm font-medium text-slate-700 mt-1">
+                          {lang === 'vi' ? app.taglineVi : app.taglineEn}
+                        </p>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <div className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 tabular-nums">
+                          <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                          <span>{app.rating}</span>
+                        </div>
+                        <div className="text-xs text-slate-500 font-mono tabular-nums">
+                          {app.downloads}
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {lang === 'vi' ? app.descriptionVi : app.descriptionEn}
+                    </p>
+
+                    {/* Clean Unboxed Specs & Privacy Summary */}
+                    <div className="pt-3 border-t border-slate-200 space-y-2 text-xs text-slate-600">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">
+                          {lang === 'vi' ? 'Thiết bị hỗ trợ' : 'Compatibility'}
+                        </span>
+                        <span className="font-medium text-slate-800">{app.devices}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">
+                          {lang === 'vi' ? 'Công nghệ Apple' : 'Apple Stack'}
+                        </span>
+                        <span className="font-mono text-slate-700 truncate max-w-[230px]">
+                          {app.frameworks.slice(0, 3).join(' · ')}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-slate-500">Bundle ID</span>
+                        <span className="font-mono text-slate-700 truncate max-w-[230px]">
+                          {app.bundleId}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Card Actions */}
+                <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onSelectAppDetails(app)}
+                    className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <span>{lang === 'vi' ? 'Chi tiết ứng dụng' : 'App Details'}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onViewAppPrivacy(app.id)}
+                    className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] text-xs font-semibold text-blue-700 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>{lang === 'vi' ? 'Privacy Policy' : 'Privacy Policy'}</span>
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

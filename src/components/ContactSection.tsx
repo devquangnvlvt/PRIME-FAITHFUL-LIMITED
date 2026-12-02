@@ -1,50 +1,56 @@
-import React, { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { IOS_APPS, STUDIO_CONTACT } from '../data/iosAppsData.ts';
 
 interface ContactSectionProps {
   lang: 'vi' | 'en';
-  preFillNote?: string;
+  preSelectedApp?: string;
+  preSelectedTopic?: 'support' | 'subscription' | 'privacy-deletion' | 'partnership';
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preFillNote }) => {
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  lang,
+  preSelectedApp,
+  preSelectedTopic,
+}) => {
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
-    phone: '',
-    company: '',
-    service: 'enterprise-software',
-    budget: '50m-200m',
+    appName: IOS_APPS[0].name,
+    topic: 'support',
+    iosDevice: '',
     message: '',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [ticketId, setTicketId] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (preFillNote) {
-      setFormData(prev => ({
+    if (preSelectedApp || preSelectedTopic) {
+      setFormData((prev) => ({
         ...prev,
-        message: prev.message ? `${prev.message}\n\n[Dự toán đính kèm]: ${preFillNote}` : `[Dự toán đính kèm]: ${preFillNote}`
+        appName: preSelectedApp || prev.appName,
+        topic: preSelectedTopic || prev.topic,
       }));
+      setSubmitted(false);
     }
-  }, [preFillNote]);
+  }, [preSelectedApp, preSelectedTopic]);
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.fullName.trim()) {
-      newErrors.fullName = lang === 'vi' ? 'Vui lòng nhập họ và tên' : 'Please provide your full name';
+      newErrors.fullName = lang === 'vi' ? 'Vui lòng nhập tên của bạn' : 'Please enter your name';
     }
     if (!formData.email.trim()) {
-      newErrors.email = lang === 'vi' ? 'Vui lòng nhập email công việc' : 'Please provide your email address';
+      newErrors.email = lang === 'vi' ? 'Vui lòng nhập email để nhận phản hồi' : 'Please enter your email';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = lang === 'vi' ? 'Định dạng email không hợp lệ' : 'Invalid email address format';
     }
-    if (!formData.phone.trim()) {
-      newErrors.phone = lang === 'vi' ? 'Vui lòng nhập số điện thoại liên hệ' : 'Please provide your phone number';
-    }
     if (!formData.message.trim()) {
-      newErrors.message = lang === 'vi' ? 'Vui lòng mô tả tóm tắt nhu cầu dự án' : 'Please describe your project scope';
+      newErrors.message =
+        lang === 'vi' ? 'Vui lòng mô tả vấn đề hoặc yêu cầu của bạn' : 'Please describe your request';
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -53,124 +59,117 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preFillNot
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-
     setLoading(true);
-    // Simulate real brief submission
     setTimeout(() => {
       setLoading(false);
+      setTicketId(`PF-${Math.floor(100000 + Math.random() * 900000)}`);
       setSubmitted(true);
-    }, 600);
+    }, 450);
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 border-b border-neutral-800/80 bg-neutral-950">
+    <section id="contact" className="py-16 lg:py-24 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl mb-16 space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-400">
-            <span>{lang === 'vi' ? 'Khởi Động Hợp Tác' : 'Start an Engagement'}</span>
-            <span aria-hidden="true">·</span>
-            <span className="text-neutral-400">{lang === 'vi' ? 'Tư Vấn Kiến Trúc Miễn Phí' : 'Technical Consultation'}</span>
+        <div className="max-w-2xl mb-12 space-y-3">
+          <div className="text-xs font-semibold text-blue-700 tracking-wide">
+            {lang === 'vi' ? '05. Hỗ trợ người dùng & Yêu cầu dữ liệu' : '05. App Support & Privacy Desk'}
           </div>
-
-          <h2 
+          <h2
             style={{ textWrap: 'balance' }}
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white"
+            className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900"
           >
             {lang === 'vi'
-              ? 'Thảo luận bài toán công nghệ của bạn cùng kiến trúc sư Prime Faithful'
-              : 'Discuss your technical challenges with a Prime Faithful Solutions Architect'}
+              ? 'Liên hệ hỗ trợ ứng dụng iOS hoặc gửi yêu cầu Privacy'
+              : 'Contact iOS App Support or submit a Privacy request'}
           </h2>
-
-          <p className="text-base text-neutral-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             {lang === 'vi'
-              ? 'Chúng tôi phản hồi và xếp lịch họp kỹ thuật chi tiết trong vòng 24 giờ làm việc. Thỏa thuận bảo mật NDA được ký kết trước khi trao đổi nghiệp vụ chuyên sâu.'
-              : 'We review requirements and schedule technical discovery sessions within 24 business hours. Strict mutual NDA protocols precede every deep architectural session.'}
+              ? 'Gặp sự cố khi sử dụng app, cần hỗ trợ khôi phục gói Pro trên Apple App Store hoặc muốn yêu cầu xóa dữ liệu? Đội ngũ kỹ thuật phản hồi trong vòng 24–48 giờ.'
+              : 'Need help with an iOS feature, StoreKit subscription restoration, or a GDPR/App Store data deletion request? Our product team responds within 24–48 business hours.'}
           </p>
         </div>
 
-        {/* 2-Column Contact Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          
-          {/* Left Column: Form or Success Card */}
-          <div className="lg:col-span-7 bg-neutral-900/60 border border-neutral-800 rounded-xl p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left Form */}
+          <div className="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
             {submitted ? (
               <div className="py-10 text-center space-y-4">
-                <div className="w-14 h-14 bg-sky-500/10 border border-sky-500/30 text-sky-400 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8" />
+                <div className="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-white">
-                  {lang === 'vi' ? 'Yêu cầu tư vấn đã được gửi thành công' : 'Inquiry Submitted Successfully'}
+                <div className="font-mono text-xs text-slate-500 tabular-nums">
+                  {lang === 'vi' ? `Mã tiếp nhận: ${ticketId}` : `Reference Ticket: ${ticketId}`}
+                </div>
+                <h3 className="font-display text-xl font-bold text-slate-900">
+                  {lang === 'vi' ? 'Đã ghi nhận yêu cầu hỗ trợ' : 'Support Request Received'}
                 </h3>
-                <p className="text-sm text-neutral-300 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                   {lang === 'vi'
-                    ? `Cảm ơn bạn ${formData.fullName}. Đội ngũ kiến trúc sư trưởng của Prime Faithful Limited đã tiếp nhận thông tin và sẽ gửi email xác nhận cùng lịch hẹn tư vấn tới ${formData.email} trong vòng 24 giờ làm việc.`
-                    : `Thank you, ${formData.fullName}. Our lead solutions architects have received your technical brief and will dispatch confirmation and calendar coordinates to ${formData.email} within 24 business hours.`}
+                    ? `Cảm ơn ${formData.fullName}. Yêu cầu liên quan đến ứng dụng ${formData.appName} đã được chuyển tới bộ phận hỗ trợ & bảo mật. Chúng tôi sẽ phản hồi qua ${formData.email}.`
+                    : `Thank you, ${formData.fullName}. Your inquiry regarding ${formData.appName} has been routed to our support and privacy desk at ${formData.email}.`}
                 </p>
-                <div className="pt-4">
+                <div className="pt-2">
                   <button
+                    type="button"
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({
                         fullName: '',
                         email: '',
-                        phone: '',
-                        company: '',
-                        service: 'enterprise-software',
-                        budget: '50m-200m',
+                        appName: IOS_APPS[0].name,
+                        topic: 'support',
+                        iosDevice: '',
                         message: '',
                       });
                     }}
-                    type="button"
-                    className="px-5 py-2.5 text-xs font-semibold text-neutral-300 hover:text-white bg-neutral-800 rounded-lg transition-colors"
+                    className="px-5 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg transition-colors"
                   >
-                    {lang === 'vi' ? 'Gửi thêm yêu cầu khác' : 'Submit Another Request'}
+                    {lang === 'vi' ? 'Gửi yêu cầu khác' : 'Submit Another Inquiry'}
                   </button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Full Name */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-300">
+                    <label htmlFor="support-name" className="text-xs font-semibold text-slate-700">
                       {lang === 'vi' ? 'Họ và tên *' : 'Full Name *'}
                     </label>
                     <input
+                      id="support-name"
                       type="text"
                       value={formData.fullName}
-                      onChange={e => setFormData({ ...formData, fullName: e.target.value })}
-                      placeholder={lang === 'vi' ? 'Nguyễn Văn A' : 'Alex Nguyen'}
-                      className={`w-full px-3.5 py-2.5 rounded-lg bg-neutral-950 border text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-sky-500 transition-colors ${
-                        errors.fullName ? 'border-red-500/80' : 'border-neutral-800 focus:border-neutral-700'
+                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                      placeholder={lang === 'vi' ? 'Nguyễn Minh Anh' : 'Alex Nguyen'}
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-white border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 ${
+                        errors.fullName ? 'border-red-500' : 'border-slate-200'
                       }`}
                     />
                     {errors.fullName && (
-                      <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
-                        <AlertCircle className="w-3 h-3" />
+                      <p className="text-xs text-red-600 flex items-center gap-1 mt-1">
+                        <AlertCircle className="w-3.5 h-3.5" />
                         <span>{errors.fullName}</span>
                       </p>
                     )}
                   </div>
 
-                  {/* Business Email */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-300">
-                      {lang === 'vi' ? 'Email công việc *' : 'Work Email *'}
+                    <label htmlFor="support-email" className="text-xs font-semibold text-slate-700">
+                      {lang === 'vi' ? 'Email liên hệ *' : 'Email Address *'}
                     </label>
                     <input
+                      id="support-email"
                       type="email"
                       value={formData.email}
-                      onChange={e => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="name@company.com"
-                      className={`w-full px-3.5 py-2.5 rounded-lg bg-neutral-950 border text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-sky-500 transition-colors ${
-                        errors.email ? 'border-red-500/80' : 'border-neutral-800 focus:border-neutral-700'
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="user@icloud.com"
+                      className={`w-full px-3.5 py-2.5 rounded-lg bg-white border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 ${
+                        errors.email ? 'border-red-500' : 'border-slate-200'
                       }`}
                     />
                     {errors.email && (
-                      <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
-                        <AlertCircle className="w-3 h-3" />
+                      <p className="text-xs text-red-600 flex items-center gap-1 mt-1">
+                        <AlertCircle className="w-3.5 h-3.5" />
                         <span>{errors.email}</span>
                       </p>
                     )}
@@ -178,97 +177,88 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preFillNot
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Phone */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-300">
-                      {lang === 'vi' ? 'Số điện thoại / Zalo *' : 'Phone / WhatsApp *'}
-                    </label>
-                    <input
-                      type="tel"
-                      value={formData.phone}
-                      onChange={e => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+84 90 123 4567"
-                      className={`w-full px-3.5 py-2.5 rounded-lg bg-neutral-950 border text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-sky-500 transition-colors ${
-                        errors.phone ? 'border-red-500/80' : 'border-neutral-800 focus:border-neutral-700'
-                      }`}
-                    />
-                    {errors.phone && (
-                      <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
-                        <AlertCircle className="w-3 h-3" />
-                        <span>{errors.phone}</span>
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Company */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-300">
-                      {lang === 'vi' ? 'Tên doanh nghiệp / Đơn vị' : 'Company Name'}
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.company}
-                      onChange={e => setFormData({ ...formData, company: e.target.value })}
-                      placeholder="TechCorp JSC"
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-950 border border-neutral-800 focus:border-neutral-700 text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  {/* Service Pillar */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-300">
-                      {lang === 'vi' ? 'Dịch vụ quan tâm' : 'Area of Interest'}
+                    <label htmlFor="support-app" className="text-xs font-semibold text-slate-700">
+                      {lang === 'vi' ? 'Ứng dụng iOS liên quan' : 'iOS Application'}
                     </label>
                     <select
-                      value={formData.service}
-                      onChange={e => setFormData({ ...formData, service: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+                      id="support-app"
+                      value={formData.appName}
+                      onChange={(e) => setFormData({ ...formData, appName: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700"
                     >
-                      <option value="mobile-app-cross">{lang === 'vi' ? 'Lập trình App Đa nền tảng (Flutter / React Native)' : 'Cross-Platform App (Flutter / React Native)'}</option>
-                      <option value="mobile-app-native">{lang === 'vi' ? 'Lập trình App Native (Swift iOS & Kotlin Android)' : 'Pure Native App (Swift iOS & Kotlin Android)'}</option>
-                      <option value="mobile-uiux">{lang === 'vi' ? 'Thiết kế Giao diện Mobile UI/UX (Figma)' : 'Mobile UI/UX Product Design (Figma)'}</option>
-                      <option value="miniapp">{lang === 'vi' ? 'Hệ sinh thái Zalo Mini App / Super App' : 'Zalo Mini App & Super App Ecosystem'}</option>
-                      <option value="app-backend">{lang === 'vi' ? 'Hạ tầng Backend, API & Cloud cho App' : 'Mobile Backend & Realtime API'}</option>
+                      {IOS_APPS.map((app) => (
+                        <option key={app.id} value={app.name}>
+                          {app.name} ({app.bundleId})
+                        </option>
+                      ))}
+                      <option value="All iOS Apps">
+                        {lang === 'vi' ? 'Tất cả ứng dụng / Chung' : 'All iOS Apps / General'}
+                      </option>
                     </select>
                   </div>
 
-                  {/* Budget scale */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-300">
-                      {lang === 'vi' ? 'Khung ngân sách dự kiến' : 'Estimated Budget Range'}
+                    <label htmlFor="support-topic" className="text-xs font-semibold text-slate-700">
+                      {lang === 'vi' ? 'Chủ đề yêu cầu' : 'Request Topic'}
                     </label>
                     <select
-                      value={formData.budget}
-                      onChange={e => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-neutral-950 border border-neutral-800 text-xs sm:text-sm text-white focus:outline-none focus:ring-1 focus:ring-sky-500"
+                      id="support-topic"
+                      value={formData.topic}
+                      onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700"
                     >
-                      <option value="under-100m">{lang === 'vi' ? 'Dưới 100 Triệu VNĐ' : '< $5,000 USD'}</option>
-                      <option value="100m-300m">{lang === 'vi' ? '100 - 300 Triệu VNĐ' : '$5,000 - $15,000 USD'}</option>
-                      <option value="300m-800m">{lang === 'vi' ? '300 - 800 Triệu VNĐ' : '$15,000 - $40,000 USD'}</option>
-                      <option value="over-800m">{lang === 'vi' ? 'Trên 800 Triệu VNĐ' : '> $40,000 USD'}</option>
+                      <option value="support">
+                        {lang === 'vi' ? 'Hỗ trợ kỹ thuật & Báo lỗi App' : 'App Support & Bug Report'}
+                      </option>
+                      <option value="subscription">
+                        {lang === 'vi' ? 'Gói Pro & Khôi phục giao dịch' : 'Subscriptions & Restore Purchase'}
+                      </option>
+                      <option value="privacy-deletion">
+                        {lang === 'vi' ? 'Quyền riêng tư & Yêu cầu xóa dữ liệu' : 'Privacy & Data Deletion Request'}
+                      </option>
+                      <option value="partnership">
+                        {lang === 'vi' ? 'Hợp tác phát hành / Truyền thông' : 'Press & Publishing Partnership'}
+                      </option>
                     </select>
                   </div>
                 </div>
 
-                {/* Message */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-neutral-300">
-                    {lang === 'vi' ? 'Mô tả bài toán / Yêu cầu hệ thống *' : 'Project Requirements Brief *'}
+                  <label htmlFor="support-device" className="text-xs font-semibold text-slate-700">
+                    {lang === 'vi' ? 'Thiết bị & Phiên bản iOS (tùy chọn)' : 'Device & iOS Version (Optional)'}
+                  </label>
+                  <input
+                    id="support-device"
+                    type="text"
+                    value={formData.iosDevice}
+                    onChange={(e) => setFormData({ ...formData, iosDevice: e.target.value })}
+                    placeholder="iPhone 16 Pro · iOS 18.3"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-slate-200 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="support-message" className="text-xs font-semibold text-slate-700">
+                    {lang === 'vi' ? 'Nội dung chi tiết *' : 'Details *'}
                   </label>
                   <textarea
+                    id="support-message"
                     rows={4}
                     value={formData.message}
-                    onChange={e => setFormData({ ...formData, message: e.target.value })}
-                    placeholder={lang === 'vi' ? 'Mô tả sơ lược tính năng, công nghệ mong muốn hoặc thời hạn bàn giao dự kiến...' : 'Describe your goals, tech preferences, or target delivery deadline...'}
-                    className={`w-full px-3.5 py-2.5 rounded-lg bg-neutral-950 border text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-1 focus:ring-sky-500 transition-colors ${
-                      errors.message ? 'border-red-500/80' : 'border-neutral-800 focus:border-neutral-700'
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder={
+                      lang === 'vi'
+                        ? 'Mô tả chi tiết tình trạng bạn gặp phải hoặc yêu cầu về dữ liệu cá nhân...'
+                        : 'Describe your support question or data deletion request...'
+                    }
+                    className={`w-full px-3.5 py-2.5 rounded-lg bg-white border text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-700 ${
+                      errors.message ? 'border-red-500' : 'border-slate-200'
                     }`}
                   />
                   {errors.message && (
-                    <p className="text-[11px] text-red-400 flex items-center gap-1 mt-1">
-                      <AlertCircle className="w-3 h-3" />
+                    <p className="text-xs text-red-600 flex items-center gap-1 mt-1">
+                      <AlertCircle className="w-3.5 h-3.5" />
                       <span>{errors.message}</span>
                     </p>
                   )}
@@ -277,86 +267,103 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ lang, preFillNot
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 active:bg-sky-700 text-xs sm:text-sm font-semibold text-white transition-colors shadow-md disabled:opacity-60"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-lg bg-blue-700 hover:bg-blue-800 text-sm font-semibold text-white transition-colors disabled:opacity-60"
                 >
                   <Send className="w-4 h-4" />
                   <span>
-                    {loading 
-                      ? (lang === 'vi' ? 'Đang gửi thông tin...' : 'Submitting brief...') 
-                      : (lang === 'vi' ? 'Gửi yêu cầu tư vấn giải pháp' : 'Submit Consultation Request')}
+                    {loading
+                      ? lang === 'vi'
+                        ? 'Đang gửi yêu cầu...'
+                        : 'Submitting...'
+                      : lang === 'vi'
+                      ? 'Gửi yêu cầu hỗ trợ'
+                      : 'Submit Request'}
                   </span>
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right Column: Corporate Coordinates & SLA */}
+          {/* Right Studio Support & DPO Info */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-neutral-900/60 border border-neutral-800 rounded-xl p-6 sm:p-7 space-y-5">
-              <h3 className="text-base font-bold text-white">
-                {lang === 'vi' ? 'Thông Tin Liên Hệ Doanh Nghiệp' : 'Direct Engineering Desk'}
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-5">
+              <h3 className="font-display text-lg font-bold text-slate-900">
+                {lang === 'vi' ? 'Kênh tiếp nhận chính thức' : 'Official Support & Privacy Channels'}
               </h3>
 
-              <div className="space-y-4 text-xs sm:text-sm text-neutral-300">
+              <div className="space-y-4 text-sm text-slate-700">
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <Mail className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
                   <div>
-                    <div className="text-neutral-400 text-xs">{lang === 'vi' ? 'Email tiếp nhận kỹ thuật:' : 'Technical Inquiry:'}</div>
-                    <a href="mailto:contact@primefaithful.com" className="text-white hover:text-sky-400 transition-colors font-mono">
-                      contact@primefaithful.com
+                    <div className="text-xs text-slate-500">
+                      {lang === 'vi' ? 'Hỗ trợ người dùng iOS:' : 'iOS App Support:'}
+                    </div>
+                    <a
+                      href={`mailto:${STUDIO_CONTACT.supportEmail}`}
+                      className="font-mono text-slate-900 hover:text-blue-700"
+                    >
+                      {STUDIO_CONTACT.supportEmail}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <Mail className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
                   <div>
-                    <div className="text-neutral-400 text-xs">{lang === 'vi' ? 'Đường dây nóng hỗ trợ:' : 'Hotline Desk:'}</div>
-                    <a href="tel:+842888889999" className="text-white hover:text-sky-400 transition-colors font-mono">
-                      (+84) 028.8888.9999
+                    <div className="text-xs text-slate-500">
+                      {lang === 'vi' ? 'Bộ phận Quyền riêng tư (DPO):' : 'Privacy & DPO Desk:'}
+                    </div>
+                    <a
+                      href={`mailto:${STUDIO_CONTACT.privacyEmail}`}
+                      className="font-mono text-slate-900 hover:text-blue-700"
+                    >
+                      {STUDIO_CONTACT.privacyEmail}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <Phone className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
                   <div>
-                    <div className="text-neutral-400 text-xs">{lang === 'vi' ? 'Trụ sở văn phòng:' : 'Headquarters:'}</div>
-                    <span className="text-white">
-                      {lang === 'vi' 
-                        ? 'Tầng 12, Tòa nhà Công Nghệ Cao, Quận 1, TP. Hồ Chí Minh'
-                        : 'Level 12, High-Tech Tower, District 1, Ho Chi Minh City, Vietnam'}
-                    </span>
+                    <div className="text-xs text-slate-500">
+                      {lang === 'vi' ? 'Điện thoại văn phòng:' : 'Studio Line:'}
+                    </div>
+                    <a
+                      href="tel:+84377440190"
+                      className="font-mono text-slate-900 hover:text-blue-700"
+                    >
+                      {STUDIO_CONTACT.phone}
+                    </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
                   <div>
-                    <div className="text-neutral-400 text-xs">{lang === 'vi' ? 'Thời gian làm việc:' : 'Working Hours:'}</div>
-                    <span className="text-white">
-                      {lang === 'vi' ? 'Thứ 2 - Thứ 6 (08:30 - 18:00) · Hỗ trợ khẩn cấp 24/7' : 'Mon - Fri (08:30 - 18:00) · 24/7 Critical SLA'}
-                    </span>
+                    <div className="text-xs text-slate-500">
+                      {lang === 'vi' ? 'Văn phòng phát triển:' : 'Studio Location:'}
+                    </div>
+                    <div className="text-slate-900">
+                      {lang === 'vi' ? STUDIO_CONTACT.addressVi : STUDIO_CONTACT.addressEn}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <Clock className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
+                  <div>
+                    <div className="text-xs text-slate-500">
+                      {lang === 'vi' ? 'Thời gian phản hồi:' : 'Response Hours:'}
+                    </div>
+                    <div className="text-slate-900">
+                      {lang === 'vi' ? STUDIO_CONTACT.hoursVi : STUDIO_CONTACT.hoursEn}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Commitment Note */}
-            <div className="p-6 rounded-xl bg-neutral-900/30 border border-neutral-800 text-xs text-neutral-400 space-y-2">
-              <div className="font-semibold text-white">
-                {lang === 'vi' ? 'Cam Kết Bảo Mật (NDA)' : 'Mutual Non-Disclosure'}
-              </div>
-              <p className="leading-relaxed">
-                {lang === 'vi'
-                  ? 'Prime Faithful Limited cam kết bảo mật 100% mọi thông tin kinh doanh, mã nguồn, kiến trúc và dữ liệu được trao đổi trong quá trình khảo sát và phát triển dự án.'
-                  : 'Prime Faithful Limited guarantees 100% confidentiality of all corporate requirements, codebase repositories, and architectural blueprints shared during our engagement.'}
-              </p>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

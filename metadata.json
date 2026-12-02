@@ -1,6 +1,6 @@
 {
   "name": "Prime Faithful Limited",
-  "description": "Website giới thiệu công ty công nghệ Prime Faithful Limited - Chuyên thiết kế UI/UX và lập trình ứng dụng di động iOS, Android, Flutter, React Native và hệ thống Cloud API toàn diện.",
+  "description": "Studio phát triển và phát hành ứng dụng iOS thông minh trên Apple App Store cùng trung tâm chính sách quyền riêng tư (Privacy Policy) minh bạch cho từng ứng dụng.",
   "permissions": [],
   "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

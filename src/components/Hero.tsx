@@ -1,154 +1,176 @@
-import { ArrowRight, Calculator, CheckCircle2, Smartphone, Apple } from 'lucide-react';
-import { COMPANY_STATS } from '../data/companyData.ts';
+import React, { useState } from 'react';
+import { ArrowRight, Smartphone } from 'lucide-react';
+import { HERO_SHOWCASE_IMAGE, STUDIO_METRICS } from '../data/iosAppsData.ts';
 
 interface HeroProps {
   lang: 'vi' | 'en';
-  onOpenConsultModal: () => void;
-  onScrollToCalculator: () => void;
+  onChangeLang: (nextLang: 'vi' | 'en') => void;
+  onExploreApps: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ lang, onOpenConsultModal, onScrollToCalculator }) => {
-  return (
-    <section className="relative pt-12 pb-20 lg:pt-16 lg:pb-28 border-b border-neutral-800/80 overflow-hidden">
-      {/* Background ambient gradient glow */}
-      <div 
-        aria-hidden="true" 
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[720px] h-[360px] bg-sky-500/10 blur-[120px] rounded-full"
-      />
+export const Hero: React.FC<HeroProps> = ({
+  lang,
+  onChangeLang,
+  onExploreApps,
+}) => {
+  const [imgError, setImgError] = useState(false);
 
+  return (
+    <section id="top" className="bg-slate-50 pt-8 pb-16 lg:pt-12 lg:pb-24 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Unboxed editorial category kicker */}
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-400 mb-6 flex-wrap">
-          <span className="text-sky-400 font-mono">PRIME FAITHFUL LIMITED</span>
-          <span aria-hidden="true">·</span>
-          <span>{lang === 'vi' ? 'Chuyên Gia Thiết Kế & Lập Trình Mobile App' : 'Mobile App Design & Engineering Studio'}</span>
-          <span aria-hidden="true">·</span>
-          <span>iOS · Android · Flutter · React Native</span>
+        {/* Top Utility Strip: Editorial Context + Language Segmented Control */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-slate-200/80">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600">
+            <span className="font-semibold text-blue-700">Innovating The Future</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {lang === 'vi'
+                ? 'Nhà phát triển & phát hành ứng dụng iOS độc lập'
+                : 'Independent iOS App Studio & Publisher'}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono text-xs text-slate-500">Apple App Store</span>
+          </div>
+
+          <div
+            role="group"
+            aria-label={lang === 'vi' ? 'Chọn ngôn ngữ' : 'Language selector'}
+            className="inline-flex items-center p-1 bg-slate-200/70 rounded-lg"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeLang('en')}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                lang === 'en'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeLang('vi')}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                lang === 'vi'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Tiếng Việt
+            </button>
+          </div>
         </div>
 
-        {/* 2-column Hero Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* Left Column: Dominant Headline & Value Proposition */}
-          <div className="lg:col-span-7 space-y-6">
-            <h1 
-              style={{ textWrap: 'balance' }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15]"
-            >
-              {lang === 'vi' ? (
-                <>
-                  Kiến tạo ứng dụng di động <span className="text-sky-400">mượt mà 120 FPS</span>, chuẩn App Store và thúc đẩy tăng trưởng
-                </>
-              ) : (
-                <>
-                  Engineering fluid <span className="text-sky-400">120 FPS mobile apps</span>, store-approved and built to scale
-                </>
-              )}
-            </h1>
-
-            <p className="text-base sm:text-lg text-neutral-300 max-w-2xl leading-relaxed">
-              {lang === 'vi' 
-                ? 'Chúng tôi đồng hành cùng doanh nghiệp từ bản phác thảo ý tưởng đến khi ứng dụng hiện diện trên Apple App Store & Google Play. Chuyên sâu lập trình Native (Swift, Kotlin) và đa nền tảng (Flutter, React Native) với trải nghiệm người dùng đẳng cấp.'
-                : 'From initial sketch to prominent store ranking on Apple App Store & Google Play. We specialize in native (Swift, Kotlin) and cross-platform (Flutter, React Native) architectures with human-centered UI/UX design.'}
-            </p>
-
-            {/* Platform Badges (Unboxed metadata style) */}
-            <div className="flex items-center gap-4 text-xs font-mono text-neutral-300 pt-1">
-              <span className="flex items-center gap-1.5 text-white">
-                <Apple className="w-4 h-4 text-sky-400" />
-                <span>iOS (Swift/SwiftUI)</span>
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="flex items-center gap-1.5 text-white">
-                <Smartphone className="w-4 h-4 text-sky-400" />
-                <span>Android (Kotlin)</span>
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="text-sky-400">Flutter & React Native</span>
-            </div>
-
-            {/* Trust points list */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm text-neutral-300">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>{lang === 'vi' ? 'Cam kết duyệt App Store & Google Play 100%' : '100% Guaranteed App Store Approval'}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>{lang === 'vi' ? 'Thiết kế UI/UX độc quyền trên Figma' : 'Bespoke Figma Mobile UI/UX Design'}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>{lang === 'vi' ? 'Bàn giao 100% bản quyền sở hữu mã nguồn' : '100% Client source code & IP ownership'}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>{lang === 'vi' ? 'Tối ưu trải nghiệm chạm & thời lượng pin' : 'Battery & memory optimized performance'}</span>
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-4">
-              <button
-                onClick={onOpenConsultModal}
-                type="button"
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-sky-600 hover:bg-sky-500 active:bg-sky-700 rounded-lg transition-colors shadow-lg shadow-sky-950/40 whitespace-nowrap"
+        {/* 2-Column Balanced Hero Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Column */}
+          <div className="lg:col-span-6 flex flex-col justify-between space-y-8 py-2">
+            <div className="space-y-5">
+              <h1
+                style={{
+                  textWrap: 'balance',
+                  fontSize: 'clamp(2.25rem, 4vw, 3.5rem)',
+                }}
+                className="font-display font-bold tracking-tight text-slate-900 leading-[1.12] max-w-2xl"
               >
-                <span>{lang === 'vi' ? 'Tư vấn dự án App miễn phí' : 'Schedule App Discovery Call'}</span>
+                {lang === 'vi'
+                  ? 'Hệ sinh thái ứng dụng iOS thông minh cho công việc và đời sống'
+                  : 'Intelligent iOS applications crafted for everyday productivity and privacy'}
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                {lang === 'vi'
+                  ? 'Prime Faithful Limited trực tiếp nghiên cứu, phát triển và phát hành các ứng dụng iPhone, iPad và Apple Watch trên Apple App Store. Mọi sản phẩm được thiết kế xoay quanh AI xử lý trên thiết bị và chính sách bảo mật dữ liệu minh bạch.'
+                  : 'Prime Faithful Limited designs, builds, and publishes proprietary apps for iPhone, iPad, and Apple Watch on the Apple App Store. Every product is engineered around on-device Apple intelligence and transparent user privacy.'}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 pt-1">
+                <span>SwiftUI &amp; CoreML</span>
+                <span aria-hidden="true">·</span>
+                <span>iPhone, iPad &amp; Apple Watch</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {lang === 'vi'
+                    ? 'Tuân thủ chuẩn App Privacy & ATT của Apple'
+                    : 'Apple App Privacy & ATT Compliant'}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                onClick={onExploreApps}
+                type="button"
+                className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              >
+                <span>{lang === 'vi' ? 'Khám phá các ứng dụng iOS' : 'Explore Our iOS Apps'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-
-              <button
-                onClick={onScrollToCalculator}
-                type="button"
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-neutral-200 hover:text-white bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 rounded-lg transition-colors whitespace-nowrap"
-              >
-                <Calculator className="w-4 h-4 text-sky-400" />
-                <span>{lang === 'vi' ? 'Dự toán chi phí làm App' : 'Estimate App Cost & Timeline'}</span>
-              </button>
             </div>
           </div>
 
-          {/* Right Column: Marquee Visual Focal Point showing Mobile App interfaces */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 shadow-2xl">
-              <img
-                src="/images/hero_mobile_app_showcase_1791944578126.jpg"
-                alt="PRIME FAITHFUL LIMITED App Engineering Showcase"
-                className="w-full h-72 sm:h-96 lg:h-[420px] object-cover"
-                referrerPolicy="no-referrer"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/20 to-transparent pointer-events-none" />
-              
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-lg bg-neutral-950/90 backdrop-blur-md border border-neutral-800/80">
-                <p className="text-xs font-mono text-sky-400 uppercase tracking-wider mb-1">
-                  {lang === 'vi' ? 'Mobile App Production Studio' : 'Mobile App Production Studio'}
-                </p>
-                <p className="text-sm font-medium text-white">
-                  {lang === 'vi' 
-                    ? 'Showcase các dòng ứng dụng Fintech, Bán lẻ & Dịch vụ do Prime Faithful thiết kế'
-                    : 'Portfolio of consumer Fintech, E-Commerce & Service apps by Prime Faithful'}
-                </p>
+          {/* Right Column: Studio Flagship Hardware Showcase */}
+          <div className="lg:col-span-6">
+            <div className="relative h-72 sm:h-96 lg:h-full min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 bg-white">
+              {!imgError ? (
+                <img
+                  src={HERO_SHOWCASE_IMAGE}
+                  alt={
+                    lang === 'vi'
+                      ? 'Ứng dụng iOS PulseNote trên iPhone và iPad của Prime Faithful Limited'
+                      : 'Prime Faithful Limited PulseNote iOS app running on iPhone and iPad'
+                  }
+                  onError={() => setImgError(true)}
+                  referrerPolicy="no-referrer"
+                  loading="eager"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 flex flex-col items-center justify-center p-8 text-center">
+                  <Smartphone className="w-12 h-12 text-blue-700 mb-3" />
+                  <div className="font-display text-lg font-bold text-slate-900">
+                    Prime Faithful iOS Ecosystem
+                  </div>
+                  <p className="text-sm text-slate-600 mt-1 max-w-xs">
+                    {lang === 'vi'
+                      ? 'Bộ sưu tập ứng dụng iPhone, iPad & Apple Watch trên Apple App Store'
+                      : 'Proprietary iPhone, iPad & Apple Watch apps on Apple App Store'}
+                  </p>
+                </div>
+              )}
+
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent pointer-events-none" />
+
+              <div className="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
+                <div>
+                  <div className="text-xs font-medium text-blue-200 mb-1">
+                    {lang === 'vi'
+                      ? 'Hệ sinh thái sản phẩm tự phát triển'
+                      : 'In-House iOS Product Portfolio'}
+                  </div>
+                  <div className="font-display text-lg font-semibold leading-snug">
+                    LensCraft AI · PulseNote · AuraFlow · VaultGuard · SwiftCast
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Full-width Quantitative KPI Strip below Hero */}
-        <div className="mt-16 pt-10 border-t border-neutral-800/80 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-          {COMPANY_STATS.map((stat, idx) => (
-            <div key={idx} className="space-y-1">
-              <div className="text-3xl sm:text-4xl font-extrabold text-white font-mono tabular-nums tracking-tight">
-                {stat.value}
+        {/* Full-Width 4-Column KPI Strip */}
+        <div className="mt-14 pt-10 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {STUDIO_METRICS.map((metric, idx) => (
+            <div key={idx} className="space-y-1.5">
+              <div className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tabular-nums tracking-tight">
+                {metric.value}
               </div>
-              <div className="text-xs sm:text-sm text-neutral-400">
-                {lang === 'vi' ? stat.labelVi : stat.labelEn}
-              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-snug">
+                {lang === 'vi' ? metric.labelVi : metric.labelEn}
+              </p>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
