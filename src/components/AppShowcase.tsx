@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, ExternalLink, ShieldCheck, Smartphone, Star } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, ShieldCheck, Star } from 'lucide-react';
+// import { ArrowUpRight, ExternalLink, ShieldCheck, Smartphone, Star } from 'lucide-react';
 import { AppCategory, IOS_APPS, IosAppItem } from '../data/iosAppsData.ts';
 
 interface AppShowcaseProps {
@@ -14,7 +15,7 @@ export const AppShowcase: React.FC<AppShowcaseProps> = ({
   onViewAppPrivacy,
 }) => {
   const [categoryFilter, setCategoryFilter] = useState<AppCategory>('all');
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  // const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const categories: { id: AppCategory; labelVi: string; labelEn: string }[] = [
     { id: 'all', labelVi: 'Tất cả (5)', labelEn: 'All Apps (5)' },
