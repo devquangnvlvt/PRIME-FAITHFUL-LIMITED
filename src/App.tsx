@@ -14,12 +14,12 @@ import { Footer } from './components/Footer.tsx';
 import { ConsultationModal } from './components/ConsultationModal.tsx';
 
 export function App() {
-  const [lang, setLang] = useState<'vi' | 'en'>('vi');
+  const [lang, setLang] = useState<'en' | 'vi'>('en');
   const [consultModalOpen, setConsultModalOpen] = useState(false);
   const [preFillContactNote, setPreFillContactNote] = useState<string>('');
 
   const toggleLanguage = () => {
-    setLang(prev => (prev === 'vi' ? 'en' : 'vi'));
+    setLang(prev => (prev === 'en' ? 'vi' : 'en'));
   };
 
   const scrollToCalculator = () => {
