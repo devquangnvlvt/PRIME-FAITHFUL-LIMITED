@@ -2,14 +2,12 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
-  lang: 'en' | 'vi';
   currentPage: 'home' | 'privacy';
   onNavigateHome: (sectionId?: string) => void;
   onNavigatePrivacy: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
-  lang,
   currentPage,
   onNavigateHome,
   onNavigatePrivacy,
@@ -18,34 +16,29 @@ export const Header: React.FC<HeaderProps> = ({
 
   const navItems: {
     id: string;
-    labelVi: string;
-    labelEn: string;
+    label: string;
     action: () => void;
     isActive?: boolean;
   }[] = [
     {
       id: 'apps',
-      labelVi: 'Ứng dụng iOS',
-      labelEn: 'iOS Apps',
+      label: 'iOS Apps',
       action: () => onNavigateHome('apps'),
     },
     {
       id: 'about',
-      labelVi: 'Về Studio',
-      labelEn: 'Studio',
+      label: 'Studio',
       action: () => onNavigateHome('about'),
     },
     {
       id: 'privacy',
-      labelVi: 'Privacy Policy',
-      labelEn: 'Privacy Policy',
+      label: 'Privacy Policy',
       action: onNavigatePrivacy,
       isActive: currentPage === 'privacy',
     },
     {
       id: 'contact',
-      labelVi: 'Hỗ trợ App',
-      labelEn: 'Support',
+      label: 'Support',
       action: () => onNavigateHome('contact'),
     },
   ];
@@ -79,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
                 item.isActive ? 'text-blue-700 font-semibold underline decoration-blue-700' : ''
               }`}
             >
-              {lang === 'vi' ? item.labelVi : item.labelEn}
+              {item.label}
             </a>
           ))}
         </nav>
@@ -91,14 +84,14 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
           >
-            {lang === 'vi' ? 'Khám phá App iOS' : 'Explore iOS Apps'}
+            Explore iOS Apps
           </button>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             type="button"
             className="md:hidden p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-700 hover:text-slate-900 rounded-lg focus-visible:outline-2 focus-visible:outline-blue-700"
-            aria-label={lang === 'vi' ? 'Mở menu điều hướng' : 'Toggle navigation menu'}
+            aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -123,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
                   item.isActive ? 'text-blue-700 font-semibold bg-blue-50/70' : 'text-slate-700 hover:text-blue-700'
                 }`}
               >
-                {lang === 'vi' ? item.labelVi : item.labelEn}
+                {item.label}
               </a>
             ))}
           </div>
@@ -136,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               className="w-full py-2.5 px-4 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors"
             >
-              {lang === 'vi' ? 'Khám phá App iOS' : 'Explore iOS Apps'}
+              Explore iOS Apps
             </button>
           </div>
         </div>

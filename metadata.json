@@ -1,6 +1,6 @@
 {
   "name": "Prime Faithful Limited",
-  "description": "Studio phát triển và phát hành ứng dụng iOS thông minh trên Apple App Store cùng trung tâm chính sách quyền riêng tư (Privacy Policy) minh bạch cho từng ứng dụng.",
+  "description": "Independent iOS App Studio & Publisher on the Apple App Store with dedicated per-app Privacy Policies.",
   "permissions": [],
   "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

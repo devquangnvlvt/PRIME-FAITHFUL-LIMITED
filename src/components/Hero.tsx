@@ -8,61 +8,24 @@ import {
 } from '../data/iosAppsData.ts';
 
 interface HeroProps {
-  lang: 'vi' | 'en';
   onExploreApps: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({
-  lang,
-  onExploreApps,
-}) => {
+export const Hero: React.FC<HeroProps> = ({ onExploreApps }) => {
   const [imgError, setImgError] = useState(false);
 
   return (
     <section id="top" className="bg-slate-50 pt-8 pb-16 lg:pt-12 lg:pb-24 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Utility Strip: Editorial Context + Language Segmented Control */}
+        {/* Top Utility Strip */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-slate-200/80">
           <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600">
             <span className="font-semibold text-blue-700">Innovating The Future</span>
             <span aria-hidden="true">·</span>
-            <span>
-              {lang === 'vi'
-                ? 'Nhà phát triển & phát hành ứng dụng iOS độc lập'
-                : 'Independent iOS App Studio & Publisher'}
-            </span>
+            <span>Independent iOS App Studio &amp; Publisher</span>
             <span aria-hidden="true">·</span>
             <span className="font-mono text-xs text-slate-500">Apple App Store</span>
           </div>
-
-          {/* <div
-            role="group"
-            aria-label={lang === 'vi' ? 'Chọn ngôn ngữ' : 'Language selector'}
-            className="inline-flex items-center p-1 bg-slate-200/70 rounded-lg"
-          >
-            <button
-              type="button"
-              onClick={() => onChangeLang('en')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                lang === 'en'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeLang('vi')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                lang === 'vi'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Tiếng Việt
-            </button>
-          </div> */}
         </div>
 
         {/* 2-Column Balanced Hero Split */}
@@ -77,15 +40,11 @@ export const Hero: React.FC<HeroProps> = ({
                 }}
                 className="font-display font-bold tracking-tight text-slate-900 leading-[1.12] max-w-2xl"
               >
-                {lang === 'vi'
-                  ? 'Hệ sinh thái ứng dụng sáng tạo OC, Avatar & Emoji trên iOS'
-                  : 'Creative OC maker, anime avatar, and emoji apps built for iOS'}
+                Creative OC maker, anime avatar, and emoji apps built for iOS
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                {lang === 'vi'
-                  ? 'Prime Faithful Limited trực tiếp thiết kế, lập trình và phát hành các ứng dụng đồ họa & sáng tạo nhân vật trên Apple App Store như Cat Emoji Maker, Anime Avatar: Couple Maker, Pony Avatar, FPE OC Maker và Emoji Maker — đi kèm chính sách quyền riêng tư minh bạch cho từng ứng dụng.'
-                  : 'Prime Faithful Limited designs, builds, and publishes original character, avatar, and emoji creation apps on the Apple App Store—including Cat Emoji Maker, Anime Avatar: Couple Maker, Pony Avatar, FPE OC Maker, and Emoji Maker—backed by transparent per-app Privacy Policies.'}
+                Prime Faithful Limited designs, builds, and publishes original character, avatar, and emoji creation apps on the Apple App Store—including Cat Emoji Maker, Anime Avatar: Couple Maker, Pony Avatar, FPE OC Maker, and Emoji Maker—backed by transparent per-app Privacy Policies.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 pt-1">
@@ -93,11 +52,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>iPhone &amp; iPad</span>
                 <span aria-hidden="true">·</span>
-                <span>
-                  {lang === 'vi'
-                    ? 'Tuân thủ App Privacy & ATT của Apple'
-                    : 'Apple App Privacy & ATT Compliant'}
-                </span>
+                <span>Apple App Privacy &amp; ATT Compliant</span>
               </div>
             </div>
 
@@ -107,7 +62,7 @@ export const Hero: React.FC<HeroProps> = ({
                 type="button"
                 className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
-                <span>{lang === 'vi' ? 'Khám phá các ứng dụng iOS' : 'Explore Our iOS Apps'}</span>
+                <span>Explore Our iOS Apps</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -148,14 +103,10 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="text-xs font-semibold text-blue-700">
-                    {lang === 'vi'
-                      ? 'Phát hành bởi Prime Faithful Limited'
-                      : 'Published by Prime Faithful Limited'}
+                    Published by Prime Faithful Limited
                   </div>
                   <div className="text-xs text-slate-600 mt-0.5">
-                    {lang === 'vi'
-                      ? '5 ứng dụng hiện có trên US App Store'
-                      : '5 live titles on the Apple App Store'}
+                    5 live titles on the Apple App Store
                   </div>
                 </div>
 
@@ -184,7 +135,7 @@ export const Hero: React.FC<HeroProps> = ({
                 {metric.value}
               </div>
               <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-                {lang === 'vi' ? metric.labelVi : metric.labelEn}
+                {metric.label}
               </p>
             </div>
           ))}

@@ -38,7 +38,6 @@ function parseLocationState(): { page: PageRoute; appId: string } {
 
 export function App() {
   const initialRoute = parseLocationState();
-  const [lang, setLang] = useState<'en' | 'vi'>('en');
   const [page, setPage] = useState<PageRoute>(initialRoute.page);
   const [selectedModalApp, setSelectedModalApp] = useState<IosAppItem | null>(null);
   const [selectedPrivacyAppId, setSelectedPrivacyAppId] = useState<string>(initialRoute.appId);
@@ -103,7 +102,6 @@ export function App() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <Header
-        lang={lang}
         currentPage={page}
         onNavigateHome={navigateHome}
         onNavigatePrivacy={() => navigatePrivacy('studio')}
@@ -112,7 +110,6 @@ export function App() {
       <main className="flex-1">
         {page === 'privacy' ? (
           <PrivacyPolicySection
-            lang={lang}
             selectedAppId={selectedPrivacyAppId}
             onSelectAppId={handleSelectPrivacyAppInPage}
             onBackHome={() => navigateHome()}
@@ -120,23 +117,18 @@ export function App() {
           />
         ) : (
           <>
-            <Hero
-              lang={lang}
-              onExploreApps={() => navigateHome('apps')}
-            />
+            <Hero onExploreApps={() => navigateHome('apps')} />
 
             <AppShowcase
-              lang={lang}
               onSelectAppDetails={(app) => setSelectedModalApp(app)}
               onViewAppPrivacy={(appId) => navigatePrivacy(appId)}
             />
 
-            <AboutCompany lang={lang} />
+            <AboutCompany />
 
-            <FAQSection lang={lang} />
+            <FAQSection />
 
             <ContactSection
-              lang={lang}
               preSelectedApp={supportPreFillApp}
               preSelectedTopic={supportPreFillTopic}
             />
@@ -145,14 +137,12 @@ export function App() {
       </main>
 
       <Footer
-        lang={lang}
         onNavigateHome={navigateHome}
         onSelectPrivacyApp={(appId) => navigatePrivacy(appId)}
       />
 
       <AppDetailModal
         app={selectedModalApp}
-        lang={lang}
         onClose={() => setSelectedModalApp(null)}
         onViewPrivacy={(appId) => navigatePrivacy(appId)}
         onRequestSupport={(appName) => handleRequestSupport(appName, 'support')}

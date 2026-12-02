@@ -2,11 +2,7 @@ import React from 'react';
 import { Palette, ShieldCheck, Smartphone } from 'lucide-react';
 import { STUDIO_PRINCIPLES } from '../data/iosAppsData.ts';
 
-interface AboutCompanyProps {
-  lang: 'vi' | 'en';
-}
-
-export const AboutCompany: React.FC<AboutCompanyProps> = ({ lang }) => {
+export const AboutCompany: React.FC = () => {
   return (
     <section id="about" className="py-16 lg:py-24 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -14,22 +10,18 @@ export const AboutCompany: React.FC<AboutCompanyProps> = ({ lang }) => {
           {/* Left Intro */}
           <div className="lg:col-span-5 space-y-5">
             <div className="text-xs font-semibold text-blue-700 tracking-wide">
-              {lang === 'vi' ? '02. Tầm nhìn & Công nghệ Studio' : '02. Studio Vision & Engineering'}
+              02. Studio Vision &amp; Engineering
             </div>
 
             <h2
               style={{ textWrap: 'balance' }}
               className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900"
             >
-              {lang === 'vi'
-                ? 'Innovating The Future — Studio sáng tạo ứng dụng Avatar & Emoji trên iOS'
-                : 'Innovating The Future — Creative avatar & emoji studios for iOS'}
+              Innovating The Future — Creative avatar &amp; emoji studios for iOS
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              {lang === 'vi'
-                ? 'Prime Faithful Limited hoạt động như một nhà phát hành ứng dụng di động độc lập. Chúng tôi không nhận gia công phần mềm thuê ngoài mà tập trung toàn bộ đội ngũ mỹ thuật và kỹ sư iOS vào việc phát triển các công cụ tạo nhân vật OC, Anime Avatar và Emoji trực quan cho cộng đồng sáng tạo toàn cầu.'
-                : 'Prime Faithful Limited operates as an independent mobile application publisher. Rather than taking third-party outsourcing contracts, our artists and iOS engineers focus exclusively on crafting intuitive OC maker, anime couple avatar, and custom emoji studios for users worldwide.'}
+              Prime Faithful Limited operates as an independent mobile application publisher. Rather than taking third-party outsourcing contracts, our artists and iOS engineers focus exclusively on crafting intuitive OC maker, anime couple avatar, and custom emoji studios for users worldwide.
             </p>
 
             {/* Clean Apple Ecosystem Stack Row */}
@@ -67,10 +59,10 @@ export const AboutCompany: React.FC<AboutCompanyProps> = ({ lang }) => {
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900">
-                    {lang === 'vi' ? item.titleVi : item.titleEn}
+                    {item.title}
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    {lang === 'vi' ? item.descVi : item.descEn}
+                    {item.desc}
                   </p>
                 </div>
               </div>
