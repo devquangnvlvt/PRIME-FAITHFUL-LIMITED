@@ -58,9 +58,7 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
 
   const docTabs: { id: PolicyDocTab; labelVi: string; labelEn: string }[] = [
     { id: 'policy', labelVi: 'Privacy Policy đầy đủ', labelEn: 'Full Privacy Policy' },
-    { id: 'nutrition', labelVi: 'Nhãn App Privacy', labelEn: 'App Privacy Label' },
     { id: 'terms', labelVi: 'Điều khoản & Gói cước', labelEn: 'Terms & Subscriptions' },
-    { id: 'deletion', labelVi: 'Hướng dẫn xóa dữ liệu', labelEn: 'Data Deletion Guide' },
   ];
 
   return (
@@ -112,7 +110,7 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
               aria-label={lang === 'vi' ? 'Ngôn ngữ văn bản pháp lý' : 'Policy document language'}
               className="inline-flex items-center p-1 bg-slate-100 rounded-lg"
             >
-              <button
+              {/* <button
                 type="button"
                 onClick={() => setPolicyLang('vi')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${policyLang === 'vi' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
@@ -127,7 +125,7 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                   }`}
               >
                 English (App Store)
-              </button>
+              </button> */}
             </div>
 
             <button

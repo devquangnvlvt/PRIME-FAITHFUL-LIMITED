@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* Our iOS Apps */}
-          <div className="md:col-span-3 space-y-3">
+          {/* <div className="md:col-span-3 space-y-3">
             <div className="font-semibold text-slate-900 text-xs">
               {lang === 'vi' ? 'Ứng dụng iOS' : 'iOS Applications'}
             </div>
@@ -54,10 +54,10 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           {/* Privacy Policies */}
-          <div className="md:col-span-4 space-y-3">
+          {/* <div className="md:col-span-4 space-y-3">
             <div className="font-semibold text-slate-900 text-xs">
               {lang === 'vi' ? 'Chính sách bảo mật theo App' : 'App Privacy Policies'}
             </div>
@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               ))}
             </ul>
-          </div>
+          </div> */}
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -99,13 +99,13 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           <div className="flex items-center gap-4">
-            <button
+            {/* <button
               type="button"
               onClick={() => onChangeLang(lang === 'vi' ? 'en' : 'vi')}
               className="text-slate-700 hover:text-blue-700 font-semibold transition-colors"
             >
               {lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
-            </button>
+            </button> */}
             <span aria-hidden="true">·</span>
             <a
               href="/privacy"

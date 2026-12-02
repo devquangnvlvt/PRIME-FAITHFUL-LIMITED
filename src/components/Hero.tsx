@@ -37,7 +37,7 @@ export const Hero: React.FC<HeroProps> = ({
             <span className="font-mono text-xs text-slate-500">Apple App Store</span>
           </div>
 
-          <div
+          {/* <div
             role="group"
             aria-label={lang === 'vi' ? 'Chọn ngôn ngữ' : 'Language selector'}
             className="inline-flex items-center p-1 bg-slate-200/70 rounded-lg"
@@ -64,7 +64,7 @@ export const Hero: React.FC<HeroProps> = ({
             >
               Tiếng Việt
             </button>
-          </div>
+          </div> */}
         </div>
 
         {/* 2-Column Balanced Hero Split */}
