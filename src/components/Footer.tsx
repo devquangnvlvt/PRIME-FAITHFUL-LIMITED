@@ -1,16 +1,14 @@
 import React from 'react';
-import { IOS_APPS } from '../data/iosAppsData.ts';
+// import { IOS_APPS } from '../data/iosAppsData.ts';
 
 interface FooterProps {
   lang: 'vi' | 'en';
-  onChangeLang: (lang: 'vi' | 'en') => void;
   onNavigateHome: (sectionId?: string) => void;
   onSelectPrivacyApp: (appId: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   lang,
-  onChangeLang,
   onNavigateHome,
   onSelectPrivacyApp,
 }) => {
