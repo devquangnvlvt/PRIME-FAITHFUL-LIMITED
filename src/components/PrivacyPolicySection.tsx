@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, FileText, Printer, ShieldCheck, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Copy, FileText, Printer, ShieldCheck, Trash2 } from 'lucide-react';
 import { IOS_APPS, STUDIO_CONTACT } from '../data/iosAppsData.ts';
 
 interface PrivacyPolicySectionProps {
   lang: 'vi' | 'en';
   selectedAppId: string;
   onSelectAppId: (id: string) => void;
+  onBackHome: () => void;
   onRequestDataDeletion: (appName: string) => void;
 }
 
@@ -15,6 +16,7 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
   lang,
   selectedAppId,
   onSelectAppId,
+  onBackHome,
   onRequestDataDeletion,
 }) => {
   const [activeDocTab, setActiveDocTab] = useState<PolicyDocTab>('policy');
@@ -39,13 +41,17 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
     : 'All Prime Faithful Limited iOS Applications';
 
   const handleCopyPolicyLink = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#privacy?app=${selectedAppId}`;
+    const pathUrl =
+      selectedAppId && selectedAppId !== 'studio'
+        ? `/privacy?app=${selectedAppId}`
+        : '/privacy';
+    const url = `${window.location.origin}${pathUrl}`;
     try {
       await navigator.clipboard.writeText(url);
     } catch {
       // Clipboard fallback ignored if blocked in iframe
     }
-    window.history.replaceState(null, '', `#privacy?app=${selectedAppId}`);
+    window.history.replaceState(null, '', pathUrl);
     setCopiedUrl(true);
     setTimeout(() => setCopiedUrl(false), 2200);
   };
@@ -58,28 +64,44 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
   ];
 
   return (
-    <section id="privacy" className="py-16 lg:py-24 bg-white border-b border-slate-200">
+    <section id="privacy" className="py-10 lg:py-16 bg-slate-50 border-b border-slate-200 min-h-[80vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Top Page Breadcrumb */}
+        <div className="mb-8 pb-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={onBackHome}
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-blue-700 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>{lang === 'vi' ? 'Quay lại trang giới thiệu ứng dụng' : 'Back to iOS App Portfolio'}</span>
+          </button>
+
+          <div className="text-xs font-mono text-slate-500">
+            primefaithful.com/privacy{selectedAppId !== 'studio' ? `?app=${selectedAppId}` : ''}
+          </div>
+        </div>
+
+        {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-3xl space-y-3">
             <div className="text-xs font-semibold text-blue-700 tracking-wide">
               {lang === 'vi'
-                ? '03. Trung tâm Chính sách bảo mật & Tuân thủ App Store'
-                : '03. iOS App Privacy & App Store Compliance Center'}
+                ? 'Trung tâm Chính sách bảo mật & Tuân thủ Apple App Store'
+                : 'iOS App Privacy & Apple App Store Compliance'}
             </div>
-            <h2
+            <h1
               style={{ textWrap: 'balance' }}
               className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900"
             >
               {lang === 'vi'
                 ? 'Chính sách quyền riêng tư (Privacy Policy) cho từng ứng dụng iOS'
                 : 'Transparent Privacy Policies & App Store disclosures for every iOS app'}
-            </h2>
+            </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {lang === 'vi'
-                ? 'Chọn ứng dụng iOS bên dưới để xem toàn văn Privacy Policy, nhãn dữ liệu Apple App Privacy, điều khoản gói thuê bao StoreKit 2 và quy trình xóa dữ liệu người dùng.'
-                : 'Select an iOS application below to review its dedicated Privacy Policy, Apple App Privacy Nutrition Label, StoreKit 2 subscription terms, and data deletion instructions.'}
+                ? 'Chọn ứng dụng iOS bên dưới để xem toàn văn Privacy Policy, nhãn dữ liệu Apple App Privacy, điều khoản sử dụng và quy trình xóa dữ liệu người dùng.'
+                : 'Select an iOS application below to review its dedicated Privacy Policy, Apple App Privacy Nutrition Label, terms of use, and data deletion instructions.'}
             </p>
           </div>
 
@@ -243,8 +265,8 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                         ? selectedApp.privacySummaryVi
                         : selectedApp.privacySummaryEn
                       : isVi
-                      ? 'Prime Faithful Limited thiết kế toàn bộ ứng dụng iOS theo nguyên tắc thu thập tối thiểu dữ liệu (Data Minimization). Chúng tôi KHÔNG bán dữ liệu người dùng, KHÔNG tích hợp mạng quảng cáo theo dõi chéo ứng dụng (IDFA) và ưu tiên xử lý AI ngay trên thiết bị iPhone/iPad.'
-                      : 'Prime Faithful Limited engineers all iOS applications around strict Data Minimization. We never sell personal information, never embed cross-app ad-tracking SDKs (IDFA), and prioritize on-device Apple Silicon processing.'}
+                      ? 'Prime Faithful Limited thiết kế các ứng dụng sáng tạo iOS (FPE OC Maker, Pony Avatar, Anime Avatar, Cat Emoji Maker và Emoji Maker) theo nguyên tắc lưu trữ tác phẩm cục bộ trên thiết bị. Chúng tôi không yêu cầu tài khoản, không đọc ảnh cá nhân trong Photos của bạn và tôn trọng tuyệt đối lựa chọn App Tracking Transparency (ATT) của Apple.'
+                      : 'Prime Faithful Limited builds its iOS creative studios (FPE OC Maker, Pony Avatar, Anime Avatar, Cat Emoji Maker, and Emoji Maker) with local-first artwork storage. We do not require account sign-ups, never read your personal Photos library, and strictly honor Apple App Tracking Transparency (ATT) choices.'}
                   </p>
                 </div>
 
@@ -259,13 +281,13 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                     {isVi
                       ? `Chính sách quyền riêng tư này mô tả cách ${STUDIO_CONTACT.companyLegalVi} ("chúng tôi") xử lý thông tin khi bạn tải xuống và sử dụng ${
                           selectedApp
-                            ? `ứng dụng iOS ${selectedApp.name} (Bundle ID: ${selectedApp.bundleId})`
-                            : 'các ứng dụng iOS do chúng tôi phát hành trên Apple App Store (bao gồm LensCraft AI, PulseNote, AuraFlow, VaultGuard và SwiftCast)'
+                            ? `ứng dụng iOS ${selectedApp.name} (Bundle ID: ${selectedApp.bundleId}, App Store ID: ${selectedApp.trackId})`
+                            : 'các ứng dụng iOS do chúng tôi phát hành trên Apple App Store (bao gồm FPE OC Maker: Avatar Creator, Pony Avatar: OC Maker, Anime Avatar: Couple Maker, Cat Emoji Maker: Cute Emoji và Emoji Maker: Emoji Creator)'
                         }.`
                       : `This Privacy Policy explains how ${STUDIO_CONTACT.companyLegalEn} ("we", "our", or "us") handles information when you download and use ${
                           selectedApp
-                            ? `the ${selectedApp.name} iOS application (Bundle ID: ${selectedApp.bundleId})`
-                            : 'our iOS applications published on the Apple App Store (including LensCraft AI, PulseNote, AuraFlow, VaultGuard, and SwiftCast)'
+                            ? `the ${selectedApp.name} iOS application (Bundle ID: ${selectedApp.bundleId}, App Store ID: ${selectedApp.trackId})`
+                            : 'our iOS applications published on the Apple App Store (including FPE OC Maker: Avatar Creator, Pony Avatar: OC Maker, Anime Avatar: Couple Maker, Cat Emoji Maker: Cute Emoji, and Emoji Maker: Emoji Creator)'
                         }.`}
                   </p>
                 </div>
@@ -299,27 +321,27 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                     <ul className="space-y-2 pl-5 list-disc">
                       <li>
                         <span className="font-semibold text-slate-900">
-                          {isVi ? 'Nội dung do bạn tạo (Tài liệu, Ghi âm, Ảnh két sắt):' : 'User Content (Scans, Audio, Encrypted Vaults):'}
+                          {isVi ? 'Tác phẩm bạn tự thiết kế (OC, Avatar, Emoji, Sticker):' : 'User-Created Artwork (OCs, Avatars, Emojis & Stickers):'}
                         </span>{' '}
                         {isVi
-                          ? 'Được lưu trực tiếp trong bộ nhớ cục bộ (iOS App Sandbox) hoặc hộp chứa iCloud cá nhân của chính bạn thông qua Apple CloudKit.'
-                          : 'Stored strictly in your local iOS App Sandbox or your private Apple iCloud container via CloudKit.'}
+                          ? 'Được kết xuất và lưu hoàn toàn cục bộ trong bộ nhớ ứng dụng trên thiết bị iOS hoặc lưu vào Camera Roll khi bạn chủ động nhấn Save (chỉ dùng quyền Add-Only Photo Library).'
+                          : 'Rendered and stored locally on your iOS device, and exported to your Camera Roll only when you tap Save using Add-Only Photo Library permission.'}
+                      </li>
+                      <li>
+                        <span className="font-semibold text-slate-900">
+                          {isVi ? 'Chẩn đoán lỗi & Hiệu năng:' : 'Crash Diagnostics & Stability:'}
+                        </span>{' '}
+                        {isVi
+                          ? 'Nhật ký lỗi stack trace ẩn danh cùng dòng máy và phiên bản iOS có thể được ghi nhận để kỹ sư khắc phục lỗi treo ứng dụng.'
+                          : 'Anonymous crash stack traces, device model, and iOS version telemetry may be collected solely to diagnose software defects.'}
                       </li>
                       <li>
                         <span className="font-semibold text-slate-900">
                           {isVi ? 'Thông tin giao dịch App Store:' : 'App Store Purchase Entitlements:'}
                         </span>{' '}
                         {isVi
-                          ? 'Chúng tôi chỉ nhận mã xác thực biên lai ẩn danh từ Apple StoreKit 2 để mở khóa gói Pro. Chúng tôi không bao giờ tiếp cận số thẻ ngân hàng hay địa chỉ thanh toán của bạn.'
-                          : 'We receive only anonymous receipt tokens from Apple StoreKit 2 to verify Pro access. We never access your credit card or billing details.'}
-                      </li>
-                      <li>
-                        <span className="font-semibold text-slate-900">
-                          {isVi ? 'Chẩn đoán lỗi kỹ thuật:' : 'Crash Diagnostics:'}
-                        </span>{' '}
-                        {isVi
-                          ? 'Nếu ứng dụng gặp sự cố, nhật ký stack trace ẩn danh cùng dòng máy/phiên bản iOS có thể được gửi (khi thiết bị cho phép) để kỹ sư khắc phục lỗi.'
-                          : 'Anonymous crash stack traces and OS version telemetry may be collected solely to diagnose software defects.'}
+                          ? 'Nếu ứng dụng có vật phẩm mở khóa qua Apple StoreKit, chúng tôi chỉ nhận mã xác thực biên lai ẩn danh từ Apple và không tiếp cận thông tin thẻ thanh toán của bạn.'
+                          : 'Where optional in-app items exist via Apple StoreKit, we receive only anonymous Apple receipt tokens and never access your billing details.'}
                       </li>
                     </ul>
                   )}
@@ -330,12 +352,12 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                   <h4 className="font-display text-lg font-bold text-slate-900">
                     {isVi
                       ? '3. Minh bạch theo dõi quảng cáo (Apple ATT & IDFA)'
-                      : '3. App Tracking Transparency (ATT) & Zero Ad Tracking'}
+                      : '3. App Tracking Transparency (ATT) & Advertising Choices'}
                   </h4>
                   <p>
                     {isVi
-                      ? 'Các ứng dụng của Prime Faithful Limited KHÔNG sử dụng Mã định danh quảng cáo (IDFA) của Apple, không chia sẻ dữ liệu với mạng quảng cáo và không theo dõi hành vi người dùng trên các ứng dụng hay website của công ty khác.'
-                      : 'Prime Faithful Limited applications do NOT access Apple’s Identifier for Advertisers (IDFA), do not integrate third-party ad networks, and do not track you across apps or websites owned by other companies.'}
+                      ? 'Để duy trì các ứng dụng sáng tạo miễn phí trên App Store, một số ứng dụng có thể hiển thị quảng cáo từ đối tác được chứng nhận (như Google AdMob). Chúng tôi luôn hiển thị hộp thoại App Tracking Transparency (ATT) của Apple để bạn toàn quyền chọn "Cho phép" hoặc "Yêu cầu ứng dụng không theo dõi". Nếu bạn từ chối, ứng dụng tuyệt đối không truy cập IDFA.'
+                      : 'To keep our creative apps free to download on the App Store, certain titles may display ads served by certified partners such as Google AdMob. We strictly present Apple’s App Tracking Transparency (ATT) prompt so you choose whether to allow cross-app identifiers (IDFA). If you ask the app not to track, IDFA is never accessed.'}
                   </p>
                 </div>
 
@@ -370,8 +392,8 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                   ) : (
                     <p>
                       {isVi
-                        ? 'Chúng tôi chủ yếu sử dụng các framework hệ thống chính chủ của Apple (SwiftUI, StoreKit 2, CloudKit, HealthKit, CoreML). Với các ứng dụng có báo cáo lỗi từ xa, chỉ dùng công cụ chẩn đoán lỗi ẩn danh đã tắt hoàn toàn ID theo dõi quảng cáo.'
-                        : 'We rely primarily on first-party Apple system frameworks (SwiftUI, StoreKit 2, CloudKit, HealthKit, CoreML). Where crash diagnostics are enabled, ad-tracking identifiers are strictly disabled.'}
+                        ? 'Chúng tôi sử dụng các framework gốc của Apple (SwiftUI, UIKit, CoreGraphics, PhotoKit, StoreKit) kết hợp với dịch vụ quảng cáo tuân thủ ATT và báo cáo lỗi kỹ thuật ẩn danh (Google AdMob / Firebase Crashlytics).'
+                        : 'We rely on Apple system frameworks (SwiftUI, UIKit, CoreGraphics, PhotoKit, StoreKit) alongside ATT-governed advertising and anonymized crash reporting services (Google AdMob / Firebase Crashlytics).'}
                     </p>
                   )}
                 </div>
@@ -479,8 +501,18 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                           <td className="py-3.5 px-4 font-mono tabular-nums text-slate-700">
                             {row.linkedToUser ? (isVi ? 'Có' : 'Yes') : isVi ? 'Không' : 'No'}
                           </td>
-                          <td className="py-3.5 px-4 font-mono tabular-nums font-semibold text-emerald-700">
-                            {row.usedForTracking ? (isVi ? 'Có' : 'Yes') : isVi ? 'Không (0%)' : 'No'}
+                          <td
+                            className={`py-3.5 px-4 font-mono tabular-nums font-semibold ${
+                              row.usedForTracking ? 'text-amber-700' : 'text-emerald-700'
+                            }`}
+                          >
+                            {row.usedForTracking
+                              ? isVi
+                                ? 'Có (ATT)'
+                                : 'Yes (ATT)'
+                              : isVi
+                              ? 'Không'
+                              : 'No'}
                           </td>
                           <td className="py-3.5 px-4 text-slate-600">
                             <div className="font-medium text-slate-800">

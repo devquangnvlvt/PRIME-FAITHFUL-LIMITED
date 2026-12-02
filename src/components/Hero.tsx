@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowRight, Smartphone } from 'lucide-react';
-import { HERO_SHOWCASE_IMAGE, STUDIO_METRICS } from '../data/iosAppsData.ts';
+import {
+  HERO_SECONDARY_IMAGE,
+  HERO_SHOWCASE_IMAGE,
+  IOS_APPS,
+  STUDIO_METRICS,
+} from '../data/iosAppsData.ts';
 
 interface HeroProps {
   lang: 'vi' | 'en';
@@ -75,24 +80,24 @@ export const Hero: React.FC<HeroProps> = ({
                 className="font-display font-bold tracking-tight text-slate-900 leading-[1.12] max-w-2xl"
               >
                 {lang === 'vi'
-                  ? 'Hệ sinh thái ứng dụng iOS thông minh cho công việc và đời sống'
-                  : 'Intelligent iOS applications crafted for everyday productivity and privacy'}
+                  ? 'Hệ sinh thái ứng dụng sáng tạo OC, Avatar & Emoji trên iOS'
+                  : 'Creative OC maker, anime avatar, and emoji apps built for iOS'}
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
                 {lang === 'vi'
-                  ? 'Prime Faithful Limited trực tiếp nghiên cứu, phát triển và phát hành các ứng dụng iPhone, iPad và Apple Watch trên Apple App Store. Mọi sản phẩm được thiết kế xoay quanh AI xử lý trên thiết bị và chính sách bảo mật dữ liệu minh bạch.'
-                  : 'Prime Faithful Limited designs, builds, and publishes proprietary apps for iPhone, iPad, and Apple Watch on the Apple App Store. Every product is engineered around on-device Apple intelligence and transparent user privacy.'}
+                  ? 'Prime Faithful Limited trực tiếp thiết kế, lập trình và phát hành các ứng dụng đồ họa & sáng tạo nhân vật trên Apple App Store như Cat Emoji Maker, Anime Avatar: Couple Maker, Pony Avatar, FPE OC Maker và Emoji Maker — đi kèm chính sách quyền riêng tư minh bạch cho từng ứng dụng.'
+                  : 'Prime Faithful Limited designs, builds, and publishes original character, avatar, and emoji creation apps on the Apple App Store—including Cat Emoji Maker, Anime Avatar: Couple Maker, Pony Avatar, FPE OC Maker, and Emoji Maker—backed by transparent per-app Privacy Policies.'}
               </p>
 
               <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 pt-1">
-                <span>SwiftUI &amp; CoreML</span>
+                <span>Graphics &amp; Design</span>
                 <span aria-hidden="true">·</span>
-                <span>iPhone, iPad &amp; Apple Watch</span>
+                <span>iPhone &amp; iPad</span>
                 <span aria-hidden="true">·</span>
                 <span>
                   {lang === 'vi'
-                    ? 'Tuân thủ chuẩn App Privacy & ATT của Apple'
+                    ? 'Tuân thủ App Privacy & ATT của Apple'
                     : 'Apple App Privacy & ATT Compliant'}
                 </span>
               </div>
@@ -110,48 +115,63 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Studio Flagship Hardware Showcase */}
+          {/* Right Column: Official App Store Screenshots Showcase */}
           <div className="lg:col-span-6">
-            <div className="relative h-72 sm:h-96 lg:h-full min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 bg-white">
+            <div className="relative h-72 sm:h-96 lg:h-full min-h-[360px] rounded-2xl overflow-hidden border border-slate-200 bg-white flex flex-col justify-between p-6">
               {!imgError ? (
-                <img
-                  src={HERO_SHOWCASE_IMAGE}
-                  alt={
-                    lang === 'vi'
-                      ? 'Ứng dụng iOS PulseNote trên iPhone và iPad của Prime Faithful Limited'
-                      : 'Prime Faithful Limited PulseNote iOS app running on iPhone and iPad'
-                  }
-                  onError={() => setImgError(true)}
-                  referrerPolicy="no-referrer"
-                  loading="eager"
-                  className="w-full h-full object-cover"
-                />
+                <div className="flex-1 flex items-center justify-center gap-4 sm:gap-6 overflow-hidden py-2">
+                  <img
+                    src={HERO_SHOWCASE_IMAGE}
+                    alt="Anime Avatar: Couple Maker on iOS"
+                    onError={() => setImgError(true)}
+                    referrerPolicy="no-referrer"
+                    loading="eager"
+                    className="h-56 sm:h-72 w-auto rounded-2xl border border-slate-200 shadow-md object-contain"
+                  />
+                  <img
+                    src={HERO_SECONDARY_IMAGE}
+                    alt="Cat Emoji Maker: Cute Emoji on iOS"
+                    onError={() => setImgError(true)}
+                    referrerPolicy="no-referrer"
+                    loading="eager"
+                    className="h-56 sm:h-72 w-auto rounded-2xl border border-slate-200 shadow-md object-contain"
+                  />
+                </div>
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-slate-100 via-blue-50 to-slate-200 flex flex-col items-center justify-center p-8 text-center">
                   <Smartphone className="w-12 h-12 text-blue-700 mb-3" />
                   <div className="font-display text-lg font-bold text-slate-900">
-                    Prime Faithful iOS Ecosystem
+                    Prime Faithful iOS Portfolio
                   </div>
-                  <p className="text-sm text-slate-600 mt-1 max-w-xs">
-                    {lang === 'vi'
-                      ? 'Bộ sưu tập ứng dụng iPhone, iPad & Apple Watch trên Apple App Store'
-                      : 'Proprietary iPhone, iPad & Apple Watch apps on Apple App Store'}
-                  </p>
                 </div>
               )}
 
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent pointer-events-none" />
-
-              <div className="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
+              {/* Bottom Strip with all 5 real App Icons */}
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-xs font-medium text-blue-200 mb-1">
+                  <div className="text-xs font-semibold text-blue-700">
                     {lang === 'vi'
-                      ? 'Hệ sinh thái sản phẩm tự phát triển'
-                      : 'In-House iOS Product Portfolio'}
+                      ? 'Phát hành bởi Prime Faithful Limited'
+                      : 'Published by Prime Faithful Limited'}
                   </div>
-                  <div className="font-display text-lg font-semibold leading-snug">
-                    LensCraft AI · PulseNote · AuraFlow · VaultGuard · SwiftCast
+                  <div className="text-xs text-slate-600 mt-0.5">
+                    {lang === 'vi'
+                      ? '5 ứng dụng hiện có trên US App Store'
+                      : '5 live titles on the Apple App Store'}
                   </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {IOS_APPS.map((app) => (
+                    <img
+                      key={app.id}
+                      src={app.icon}
+                      alt={app.name}
+                      title={app.name}
+                      referrerPolicy="no-referrer"
+                      className="w-9 h-9 rounded-lg border border-slate-200 object-cover"
+                    />
+                  ))}
                 </div>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { AlertCircle, Building2, CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { IOS_APPS, STUDIO_CONTACT } from '../data/iosAppsData.ts';
 
 interface ContactSectionProps {
@@ -72,7 +72,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12 space-y-3">
           <div className="text-xs font-semibold text-blue-700 tracking-wide">
-            {lang === 'vi' ? '05. Hỗ trợ người dùng & Yêu cầu dữ liệu' : '05. App Support & Privacy Desk'}
+            {lang === 'vi' ? '04. Hỗ trợ người dùng & Yêu cầu dữ liệu' : '04. App Support & Privacy Desk'}
           </div>
           <h2
             style={{ textWrap: 'balance' }}
@@ -293,47 +293,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
               <div className="space-y-4 text-sm text-slate-700">
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
+                  <Building2 className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
                   <div>
                     <div className="text-xs text-slate-500">
-                      {lang === 'vi' ? 'Hỗ trợ người dùng iOS:' : 'iOS App Support:'}
+                      {lang === 'vi' ? 'Tên doanh nghiệp:' : 'Business Name:'}
                     </div>
-                    <a
-                      href={`mailto:${STUDIO_CONTACT.supportEmail}`}
-                      className="font-mono text-slate-900 hover:text-blue-700"
-                    >
-                      {STUDIO_CONTACT.supportEmail}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
-                  <div>
-                    <div className="text-xs text-slate-500">
-                      {lang === 'vi' ? 'Bộ phận Quyền riêng tư (DPO):' : 'Privacy & DPO Desk:'}
+                    <div className="font-semibold text-slate-900">
+                      {STUDIO_CONTACT.companyLegalEn}
                     </div>
-                    <a
-                      href={`mailto:${STUDIO_CONTACT.privacyEmail}`}
-                      className="font-mono text-slate-900 hover:text-blue-700"
-                    >
-                      {STUDIO_CONTACT.privacyEmail}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
-                  <div>
-                    <div className="text-xs text-slate-500">
-                      {lang === 'vi' ? 'Điện thoại văn phòng:' : 'Studio Line:'}
-                    </div>
-                    <a
-                      href="tel:+84377440190"
-                      className="font-mono text-slate-900 hover:text-blue-700"
-                    >
-                      {STUDIO_CONTACT.phone}
-                    </a>
                   </div>
                 </div>
 
@@ -341,22 +308,57 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   <MapPin className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
                   <div>
                     <div className="text-xs text-slate-500">
-                      {lang === 'vi' ? 'Văn phòng phát triển:' : 'Studio Location:'}
+                      {lang === 'vi' ? 'Địa chỉ đầy đủ:' : 'Full Address:'}
                     </div>
-                    <div className="text-slate-900">
+                    <div className="text-slate-900 leading-relaxed">
                       {lang === 'vi' ? STUDIO_CONTACT.addressVi : STUDIO_CONTACT.addressEn}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
                   <div>
                     <div className="text-xs text-slate-500">
-                      {lang === 'vi' ? 'Thời gian phản hồi:' : 'Response Hours:'}
+                      {lang === 'vi' ? 'Số điện thoại:' : 'Phone Number:'}
                     </div>
-                    <div className="text-slate-900">
-                      {lang === 'vi' ? STUDIO_CONTACT.hoursVi : STUDIO_CONTACT.hoursEn}
+                    <a
+                      href={`tel:${STUDIO_CONTACT.phone}`}
+                      className="font-mono text-slate-900 hover:text-blue-700"
+                    >
+                      {STUDIO_CONTACT.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-200 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
+                    <div>
+                      <div className="text-xs text-slate-500">
+                        {lang === 'vi' ? 'Hỗ trợ người dùng iOS:' : 'iOS App Support:'}
+                      </div>
+                      <a
+                        href={`mailto:${STUDIO_CONTACT.supportEmail}`}
+                        className="font-mono text-slate-900 hover:text-blue-700"
+                      >
+                        {STUDIO_CONTACT.supportEmail}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 text-blue-700 shrink-0 mt-1" />
+                    <div>
+                      <div className="text-xs text-slate-500">
+                        {lang === 'vi' ? 'Bộ phận Quyền riêng tư (DPO):' : 'Privacy & DPO Desk:'}
+                      </div>
+                      <a
+                        href={`mailto:${STUDIO_CONTACT.privacyEmail}`}
+                        className="font-mono text-slate-900 hover:text-blue-700"
+                      >
+                        {STUDIO_CONTACT.privacyEmail}
+                      </a>
                     </div>
                   </div>
                 </div>

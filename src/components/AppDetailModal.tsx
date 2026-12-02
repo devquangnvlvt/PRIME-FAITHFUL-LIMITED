@@ -45,13 +45,21 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
       >
         {/* Header Bar */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 py-4 bg-white/95 backdrop-blur border-b border-slate-200">
-          <div className="min-w-0">
-            <div className="text-xs text-slate-500 font-mono truncate">
-              {app.bundleId} · {app.version} · {app.minIos}
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src={app.icon}
+              alt={`${app.name} icon`}
+              referrerPolicy="no-referrer"
+              className="w-10 h-10 rounded-xl border border-slate-200 object-cover shrink-0"
+            />
+            <div className="min-w-0">
+              <div className="text-xs text-slate-500 font-mono truncate">
+                {app.bundleId} · {app.version} · {app.minIos}
+              </div>
+              <h3 id="app-modal-title" className="font-display text-lg sm:text-xl font-bold text-slate-900 truncate">
+                {app.name}
+              </h3>
             </div>
-            <h3 id="app-modal-title" className="font-display text-xl font-bold text-slate-900 truncate">
-              {app.name}
-            </h3>
           </div>
 
           <button
@@ -67,12 +75,12 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
         <div className="p-6 sm:p-8 space-y-8">
           {/* Top Overview */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-            <div className="sm:col-span-5 rounded-xl overflow-hidden border border-slate-200 aspect-[4/3] bg-slate-100">
+            <div className="sm:col-span-5 rounded-xl overflow-hidden border border-slate-200 aspect-[4/3] bg-slate-100 flex items-center justify-center p-3">
               <img
                 src={app.image}
                 alt={app.name}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="h-full w-auto rounded-lg object-contain"
               />
             </div>
 
@@ -87,7 +95,7 @@ export const AppDetailModal: React.FC<AppDetailModalProps> = ({
                   {app.rating}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums">{app.downloads}</span>
+                <span className="font-mono tabular-nums">{app.reviewCount}</span>
                 <span aria-hidden="true">·</span>
                 <span>{lang === 'vi' ? app.pricingVi : app.pricingEn}</span>
               </div>

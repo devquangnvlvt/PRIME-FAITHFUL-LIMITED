@@ -1,5 +1,5 @@
 import React from 'react';
-import { Cpu, Layers, ShieldCheck } from 'lucide-react';
+import { Palette, ShieldCheck, Smartphone } from 'lucide-react';
 import { STUDIO_PRINCIPLES } from '../data/iosAppsData.ts';
 
 interface AboutCompanyProps {
@@ -22,37 +22,37 @@ export const AboutCompany: React.FC<AboutCompanyProps> = ({ lang }) => {
               className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900"
             >
               {lang === 'vi'
-                ? 'Innovating The Future — Từ phòng lab đến hàng triệu thiết bị Apple'
-                : 'Innovating The Future — From focused R&D to millions of Apple devices'}
+                ? 'Innovating The Future — Studio sáng tạo ứng dụng Avatar & Emoji trên iOS'
+                : 'Innovating The Future — Creative avatar & emoji studios for iOS'}
             </h2>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               {lang === 'vi'
-                ? 'Prime Faithful Limited hoạt động theo mô hình nhà phát hành sản phẩm ứng dụng di động độc lập. Chúng tôi không nhận gia công phần mềm cho bên thứ ba mà dồn toàn bộ năng lực thiết kế, AI và kỹ thuật iOS vào việc xây dựng các công cụ tiện ích chất lượng cao, dễ dùng và tôn trọng quyền riêng tư của người dùng.'
-                : 'Prime Faithful Limited operates exclusively as an independent mobile product studio. Rather than taking client outsourcing contracts, we invest all design, AI, and native iOS engineering capacity into building our own portfolio of reliable, privacy-respecting consumer apps.'}
+                ? 'Prime Faithful Limited hoạt động như một nhà phát hành ứng dụng di động độc lập. Chúng tôi không nhận gia công phần mềm thuê ngoài mà tập trung toàn bộ đội ngũ mỹ thuật và kỹ sư iOS vào việc phát triển các công cụ tạo nhân vật OC, Anime Avatar và Emoji trực quan cho cộng đồng sáng tạo toàn cầu.'
+                : 'Prime Faithful Limited operates as an independent mobile application publisher. Rather than taking third-party outsourcing contracts, our artists and iOS engineers focus exclusively on crafting intuitive OC maker, anime couple avatar, and custom emoji studios for users worldwide.'}
             </p>
 
             {/* Clean Apple Ecosystem Stack Row */}
             <div className="pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-700">
               <div className="flex items-start gap-2.5">
-                <Cpu className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                <Palette className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-slate-900">Apple Neural Engine</div>
-                  <div className="text-slate-500 mt-0.5">CoreML · VisionKit</div>
+                  <div className="font-semibold text-slate-900">Creative Canvas</div>
+                  <div className="text-slate-500 mt-0.5">CoreGraphics · Layers</div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Layers className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
+                <Smartphone className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-slate-900">Native iOS Stack</div>
-                  <div className="text-slate-500 mt-0.5">Swift 6 · SwiftUI</div>
+                  <div className="text-slate-500 mt-0.5">SwiftUI · PhotoKit</div>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-slate-900">App Store Compliance</div>
-                  <div className="text-slate-500 mt-0.5">StoreKit 2 · ATT</div>
+                  <div className="text-slate-500 mt-0.5">ATT · StoreKit</div>
                 </div>
               </div>
             </div>

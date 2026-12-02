@@ -4,12 +4,14 @@ import { IOS_APPS } from '../data/iosAppsData.ts';
 interface FooterProps {
   lang: 'vi' | 'en';
   onChangeLang: (lang: 'vi' | 'en') => void;
+  onNavigateHome: (sectionId?: string) => void;
   onSelectPrivacyApp: (appId: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
   lang,
   onChangeLang,
+  onNavigateHome,
   onSelectPrivacyApp,
 }) => {
   return (
@@ -23,8 +25,8 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
               {lang === 'vi'
-                ? 'Studio phát triển và phát hành ứng dụng iOS trên Apple App Store. Cam kết mang lại trải nghiệm thông minh trên thiết bị cùng sự minh bạch tuyệt đối về quyền riêng tư.'
-                : 'Independent iOS application publisher on the Apple App Store. Committed to intelligent on-device experiences and transparent user privacy.'}
+                ? 'Studio phát triển và phát hành ứng dụng iOS trên Apple App Store. Cam kết mang lại trải nghiệm sáng tạo trên thiết bị cùng sự minh bạch tuyệt đối về quyền riêng tư.'
+                : 'Independent iOS application publisher on the Apple App Store. Committed to creative on-device experiences and transparent user privacy.'}
             </p>
             <div className="text-xs text-slate-500 font-mono">
               Innovating The Future on iOS
@@ -39,7 +41,14 @@ export const Footer: React.FC<FooterProps> = ({
             <ul className="space-y-2">
               {IOS_APPS.map((app) => (
                 <li key={app.id}>
-                  <a href="#apps" className="hover:text-blue-700 transition-colors">
+                  <a
+                    href="/#apps"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigateHome('apps');
+                    }}
+                    className="hover:text-blue-700 transition-colors"
+                  >
                     {app.name}
                   </a>
                 </li>
@@ -54,23 +63,29 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <ul className="space-y-2">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onSelectPrivacyApp('studio')}
+                <a
+                  href="/privacy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectPrivacyApp('studio');
+                  }}
                   className="hover:text-blue-700 transition-colors text-left"
                 >
                   {lang === 'vi' ? 'Chính sách bảo mật chung (Studio)' : 'Master Studio Privacy Policy'}
-                </button>
+                </a>
               </li>
               {IOS_APPS.map((app) => (
                 <li key={app.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectPrivacyApp(app.id)}
+                  <a
+                    href={`/privacy?app=${app.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectPrivacyApp(app.id);
+                    }}
                     className="hover:text-blue-700 transition-colors text-left"
                   >
                     {app.name} — Privacy Policy
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -92,11 +107,25 @@ export const Footer: React.FC<FooterProps> = ({
               {lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
             </button>
             <span aria-hidden="true">·</span>
-            <a href="#privacy" className="hover:text-slate-900 transition-colors">
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectPrivacyApp('studio');
+              }}
+              className="hover:text-slate-900 transition-colors"
+            >
               Privacy Policy
             </a>
             <span aria-hidden="true">·</span>
-            <a href="#contact" className="hover:text-slate-900 transition-colors">
+            <a
+              href="/#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHome('contact');
+              }}
+              className="hover:text-slate-900 transition-colors"
+            >
               {lang === 'vi' ? 'Hỗ trợ' : 'Support'}
             </a>
           </div>

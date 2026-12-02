@@ -18,7 +18,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ lang }) => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10 space-y-2">
           <div className="text-xs font-semibold text-blue-700 tracking-wide">
-            {lang === 'vi' ? '04. Giải đáp cho người dùng iOS' : '04. iOS User Questions'}
+            {lang === 'vi' ? '03. Giải đáp cho người dùng iOS' : '03. iOS User Questions'}
           </div>
           <h2
             style={{ textWrap: 'balance' }}
