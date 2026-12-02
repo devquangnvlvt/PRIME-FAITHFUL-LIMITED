@@ -9,13 +9,11 @@ import {
 
 interface HeroProps {
   lang: 'vi' | 'en';
-  onChangeLang: (nextLang: 'vi' | 'en') => void;
   onExploreApps: () => void;
 }
 
 export const Hero: React.FC<HeroProps> = ({
   lang,
-  onChangeLang,
   onExploreApps,
 }) => {
   const [imgError, setImgError] = useState(false);

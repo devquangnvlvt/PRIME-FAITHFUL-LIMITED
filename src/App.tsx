@@ -122,7 +122,6 @@ export function App() {
           <>
             <Hero
               lang={lang}
-              onChangeLang={setLang}
               onExploreApps={() => navigateHome('apps')}
             />
 
@@ -147,7 +146,6 @@ export function App() {
 
       <Footer
         lang={lang}
-        onChangeLang={setLang}
         onNavigateHome={navigateHome}
         onSelectPrivacyApp={(appId) => navigatePrivacy(appId)}
       />
