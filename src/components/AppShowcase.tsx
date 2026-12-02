@@ -168,8 +168,8 @@ export const AppShowcase: React.FC<AppShowcaseProps> = ({
                       <div className="text-right shrink-0">
                         <div className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 tabular-nums">
                           <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                          {/* <span>{app.rating}</span> */}
-                          <span>5.0</span>
+                          <span>{app.rating}</span>
+
                         </div>
                         <div className="text-[11px] text-slate-500 font-mono tabular-nums">
                           {/* {app.reviewCount} */}

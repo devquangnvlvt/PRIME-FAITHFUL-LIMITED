@@ -37,8 +37,8 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
   const subjectName = selectedApp
     ? selectedApp.name
     : isVi
-    ? 'Toàn bộ ứng dụng iOS của Prime Faithful Limited'
-    : 'All Prime Faithful Limited iOS Applications';
+      ? 'Toàn bộ ứng dụng iOS của Prime Faithful Limited'
+      : 'All Prime Faithful Limited iOS Applications';
 
   const handleCopyPolicyLink = async () => {
     const pathUrl =
@@ -115,18 +115,16 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
               <button
                 type="button"
                 onClick={() => setPolicyLang('vi')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                  policyLang === 'vi' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${policyLang === 'vi' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 Bản Tiếng Việt
               </button>
               <button
                 type="button"
                 onClick={() => setPolicyLang('en')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                  policyLang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
-                }`}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${policyLang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  }`}
               >
                 English (App Store)
               </button>
@@ -144,8 +142,8 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                     ? 'Đã sao chép liên kết'
                     : 'Link Copied'
                   : lang === 'vi'
-                  ? 'Sao chép URL Policy'
-                  : 'Copy Policy URL'}
+                    ? 'Sao chép URL Policy'
+                    : 'Copy Policy URL'}
               </span>
             </button>
 
@@ -164,23 +162,22 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
         <div
           role="tablist"
           aria-label={lang === 'vi' ? 'Chọn ứng dụng để xem Privacy Policy' : 'Select app privacy policy'}
-          className="flex flex-wrap gap-2 p-1.5 bg-slate-100 rounded-xl mb-6"
+          className="flex flex-wrap gap-2 p-1.5  rounded-xl mb-6"
         >
           <button
             type="button"
             role="tab"
             aria-selected={selectedAppId === 'studio'}
             onClick={() => onSelectAppId('studio')}
-            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
-              selectedAppId === 'studio'
-                ? 'bg-white text-blue-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${selectedAppId === 'studio'
+              ? 'bg-white text-blue-700 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
             {lang === 'vi' ? 'Chính sách chung (Tất cả App)' : 'Master Studio Policy'}
           </button>
 
-          {IOS_APPS.map((app) => (
+          {/* {IOS_APPS.map((app) => (
             <button
               key={app.id}
               type="button"
@@ -195,7 +192,7 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
             >
               {app.name}
             </button>
-          ))}
+          ))} */}
         </div>
 
         {/* Main Policy Workspace Surface */}
@@ -222,8 +219,8 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                     ? `Chính sách quyền riêng tư & Điều khoản — ${selectedApp.name}`
                     : `Privacy Policy & App Store Disclosures — ${selectedApp.name}`
                   : isVi
-                  ? 'Chính sách quyền riêng tư tổng thể — Prime Faithful Limited'
-                  : 'Master iOS Privacy Policy — Prime Faithful Limited'}
+                    ? 'Chính sách quyền riêng tư tổng thể — Prime Faithful Limited'
+                    : 'Master iOS Privacy Policy — Prime Faithful Limited'}
               </h3>
             </div>
 
@@ -234,11 +231,10 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveDocTab(tab.id)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                    activeDocTab === tab.id
-                      ? 'bg-blue-700 text-white'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${activeDocTab === tab.id
+                    ? 'bg-blue-700 text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                    }`}
                 >
                   {isVi ? tab.labelVi : tab.labelEn}
                 </button>
@@ -265,8 +261,8 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                         ? selectedApp.privacySummaryVi
                         : selectedApp.privacySummaryEn
                       : isVi
-                      ? 'Prime Faithful Limited thiết kế các ứng dụng sáng tạo iOS (FPE OC Maker, Pony Avatar, Anime Avatar, Cat Emoji Maker và Emoji Maker) theo nguyên tắc lưu trữ tác phẩm cục bộ trên thiết bị. Chúng tôi không yêu cầu tài khoản, không đọc ảnh cá nhân trong Photos của bạn và tôn trọng tuyệt đối lựa chọn App Tracking Transparency (ATT) của Apple.'
-                      : 'Prime Faithful Limited builds its iOS creative studios (FPE OC Maker, Pony Avatar, Anime Avatar, Cat Emoji Maker, and Emoji Maker) with local-first artwork storage. We do not require account sign-ups, never read your personal Photos library, and strictly honor Apple App Tracking Transparency (ATT) choices.'}
+                        ? 'Prime Faithful Limited thiết kế các ứng dụng sáng tạo iOS  theo nguyên tắc lưu trữ tác phẩm cục bộ trên thiết bị. Chúng tôi không yêu cầu tài khoản, không đọc ảnh cá nhân trong Photos của bạn và tôn trọng tuyệt đối lựa chọn App Tracking Transparency (ATT) của Apple.'
+                        : 'Prime Faithful Limited builds its iOS creative studios  with local-first artwork storage. We do not require account sign-ups, never read your personal Photos library, and strictly honor Apple App Tracking Transparency (ATT) choices.'}
                   </p>
                 </div>
 
@@ -279,16 +275,14 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                   </h4>
                   <p>
                     {isVi
-                      ? `Chính sách quyền riêng tư này mô tả cách ${STUDIO_CONTACT.companyLegalVi} ("chúng tôi") xử lý thông tin khi bạn tải xuống và sử dụng ${
-                          selectedApp
-                            ? `ứng dụng iOS ${selectedApp.name} (Bundle ID: ${selectedApp.bundleId}, App Store ID: ${selectedApp.trackId})`
-                            : 'các ứng dụng iOS do chúng tôi phát hành trên Apple App Store (bao gồm FPE OC Maker: Avatar Creator, Pony Avatar: OC Maker, Anime Avatar: Couple Maker, Cat Emoji Maker: Cute Emoji và Emoji Maker: Emoji Creator)'
-                        }.`
-                      : `This Privacy Policy explains how ${STUDIO_CONTACT.companyLegalEn} ("we", "our", or "us") handles information when you download and use ${
-                          selectedApp
-                            ? `the ${selectedApp.name} iOS application (Bundle ID: ${selectedApp.bundleId}, App Store ID: ${selectedApp.trackId})`
-                            : 'our iOS applications published on the Apple App Store (including FPE OC Maker: Avatar Creator, Pony Avatar: OC Maker, Anime Avatar: Couple Maker, Cat Emoji Maker: Cute Emoji, and Emoji Maker: Emoji Creator)'
-                        }.`}
+                      ? `Chính sách quyền riêng tư này mô tả cách ${STUDIO_CONTACT.companyLegalVi} ("chúng tôi") xử lý thông tin khi bạn tải xuống và sử dụng ${selectedApp
+                        ? `ứng dụng iOS ${selectedApp.name} (Bundle ID: ${selectedApp.bundleId}, App Store ID: ${selectedApp.trackId})`
+                        : 'các ứng dụng iOS do chúng tôi phát hành trên Apple App Store '
+                      }.`
+                      : `This Privacy Policy explains how ${STUDIO_CONTACT.companyLegalEn} ("we", "our", or "us") handles information when you download and use ${selectedApp
+                        ? `the ${selectedApp.name} iOS application (Bundle ID: ${selectedApp.bundleId}, App Store ID: ${selectedApp.trackId})`
+                        : 'our iOS applications published on the Apple App Store '
+                      }.`}
                   </p>
                 </div>
 
@@ -411,8 +405,8 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                         ? selectedApp.dataRetentionVi
                         : selectedApp.dataRetentionEn
                       : isVi
-                      ? 'Dữ liệu cục bộ nằm trên thiết bị cho tới khi bạn xóa hoặc gỡ ứng dụng. Các ứng dụng của chúng tôi không hướng tới trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu trẻ em.'
-                      : 'Local data remains on your device until deleted by you or upon app uninstallation. Our applications are not directed to children under 13 and we do not knowingly collect personal data from minors.'}
+                        ? 'Dữ liệu cục bộ nằm trên thiết bị cho tới khi bạn xóa hoặc gỡ ứng dụng. Các ứng dụng của chúng tôi không hướng tới trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu trẻ em.'
+                        : 'Local data remains on your device until deleted by you or upon app uninstallation. Our applications are not directed to children under 13 and we do not knowingly collect personal data from minors.'}
                   </p>
                   <p>
                     {isVi
@@ -484,12 +478,12 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                       {(selectedApp
                         ? selectedApp.nutritionLabels
                         : IOS_APPS.flatMap((a) =>
-                            a.nutritionLabels.map((n) => ({
-                              ...n,
-                              categoryVi: `${a.name}: ${n.categoryVi}`,
-                              categoryEn: `${a.name}: ${n.categoryEn}`,
-                            }))
-                          )
+                          a.nutritionLabels.map((n) => ({
+                            ...n,
+                            categoryVi: `${a.name}: ${n.categoryVi}`,
+                            categoryEn: `${a.name}: ${n.categoryEn}`,
+                          }))
+                        )
                       ).map((row, idx) => (
                         <tr key={idx} className="hover:bg-slate-50/70">
                           <td className="py-3.5 px-4 font-medium text-slate-900">
@@ -502,17 +496,16 @@ export const PrivacyPolicySection: React.FC<PrivacyPolicySectionProps> = ({
                             {row.linkedToUser ? (isVi ? 'Có' : 'Yes') : isVi ? 'Không' : 'No'}
                           </td>
                           <td
-                            className={`py-3.5 px-4 font-mono tabular-nums font-semibold ${
-                              row.usedForTracking ? 'text-amber-700' : 'text-emerald-700'
-                            }`}
+                            className={`py-3.5 px-4 font-mono tabular-nums font-semibold ${row.usedForTracking ? 'text-amber-700' : 'text-emerald-700'
+                              }`}
                           >
                             {row.usedForTracking
                               ? isVi
                                 ? 'Có (ATT)'
                                 : 'Yes (ATT)'
                               : isVi
-                              ? 'Không'
-                              : 'No'}
+                                ? 'Không'
+                                : 'No'}
                           </td>
                           <td className="py-3.5 px-4 text-slate-600">
                             <div className="font-medium text-slate-800">
